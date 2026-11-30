@@ -48,6 +48,15 @@ Which file do I install for each of my tools, and how do I switch between light 
 - https://ie-on-ai.github.io/skills/en/hanji-colorscheme/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/hanji-colorscheme/SKILL.md
 
+### Writing up an AI agent analysis as a LaTeX report and slides with Hanji
+
+Which way do I write, LaTeX, Markdown or Org, and what must be installed first? Which block fits what I am quoting, a prompt, a transcript turn, a rewrite or a measurement? Which mode do I build, light, dark or print, and what keeps the text readable in it? What does a build that finishes without an error not tell me?
+
+- https://ie-on-ai.github.io/en/guides/hanji-latex/
+- https://ie-on-ai.github.io/ko/guides/hanji-latex/
+- https://ie-on-ai.github.io/skills/en/hanji-latex/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/hanji-latex/SKILL.md
+
 ### Reviewing a simulation claim before you trust it
 
 What was this simulation result checked against, its own equations or a measurement? Has the number I am asked to use stopped changing as the mesh was refined, and can it stop at all? Which assumptions does the result rest on, and are they written beside it? When an AI surrogate reports its accuracy, accurate against what, and on which cases?
