@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-CucRf0bf0xYD/oKdMuRRn1yhi9AJeUlkP4LSbkp47Ls=' 'sha256-f/zAUE74ucc3JYp4r4QQvkJofoQdkOIhHYK+jeZ6eko=' 'sha256-yiTapURQAzVYqJIJXL03Gepg/022hHZUVvS4f8isCN8=' 'sha256-wX2yOADeV+NMngflD5uYi3vl50SHC4sfM1EmylVjlX4=' 'sha256-7eCV4jtsr4t4knb3c4FCRPeu7GGZeOUGE3XvWix0XOQ=' 'sha256-myWJELM7CvXogbduBetsraRmRP5grPhPpMhtWMvr0Z4=' 'sha256-o7JXQ8kOnjtBrTaqUTnCWECdfp1SH1bJHBpm/SjDyF0='"/><title>Which OR problem is your production problem? | IE on AI</title><link rel="canonical" href="https://ie-on-ai.github.io/en/guides/which-or-problem/"/><link rel="alternate" hreflang="en" href="https://ie-on-ai.github.io/en/guides/which-or-problem/"/><link rel="alternate" hreflang="ko" href="https://ie-on-ai.github.io/ko/guides/which-or-problem/"/><link rel="alternate" hreflang="x-default" href="https://ie-on-ai.github.io/en/guides/which-or-problem/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="Which OR problem is your production problem?"/><meta property="og:type" content="article"/><meta property="og:url" content="https://ie-on-ai.github.io/en/guides/which-or-problem/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="IE on AI"/><meta name="twitter:card" content="summary_large_image"/><script>document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (!t || !t.closest || !t.closest('starlight-lang-select')) return;
+  var m = /^\/(en|ko)(\/|$)/.exec(String(t.value).replace(/^https?:\/\/[^/]+/, ''));
+  if (!m) return;
+  try { localStorage.setItem('site-lang', m[1]); } catch (err) {}
+});</script><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/middleware.BS8VPPQl.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-fzpbxy5g><div class="title-wrapper sl-flex" data-astro-cid-fzpbxy5g><a href="/en" class="site-title sl-flex" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>IE on AI</span></a></div><div class="sl-flex print:hidden" data-astro-cid-fzpbxy5g><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CIcUPm-U.js"></script></div><div class="sl-flex print:hidden right-group" data-astro-cid-fzpbxy5g><nav class="site-nav" aria-label="Site" data-astro-cid-fzpbxy5g><a href="/en/" data-astro-cid-fzpbxy5g>Guides</a><a href="/en/references/" data-astro-cid-fzpbxy5g>References</a><a href="/en/about/" data-astro-cid-fzpbxy5g>About</a></nav><div class="prefs sl-hidden md:sl-flex" data-astro-cid-fzpbxy5g><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module" src="/_astro/ThemeSelect.astro_astro_type_script_index_0_lang.C1_dPzJE.js"></script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select language</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/en/guides/which-or-problem/" selected data-astro-cid-2z5xp7gb>English</option><option value="/ko/guides/which-or-problem/" data-astro-cid-2z5xp7gb>한국어</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module" src="/_astro/LanguageSelect.astro_astro_type_script_index_0_lang.DZJqHYaV.js"></script></div></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module" src="/_astro/PageFrame.astro_astro_type_script_index_0_lang.DSDKmmqG.js"></script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0dp1hci" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/en/guides/checking-a-warpage-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Checking a warpage model: solved right, simplified right, and only then against measurement</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/choosing-a-simulation-approach/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Choosing a simulation approach: which model for which question, and what it must show first</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/cutting-runs-with-simulation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Using simulation to cut the number of experiments: when to stop, what to measure, what to doubt</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/reviewing-fea-claims/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reviewing a simulation claim before you trust it</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/testing-a-floor-heating-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Testing a floor-heating model against a measured house: fix the rules first, then read two verdicts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Which OR problem is your production problem?</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select language</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/en/guides/which-or-problem/" selected data-astro-cid-2z5xp7gb>English</option><option value="/ko/guides/which-or-problem/" data-astro-cid-2z5xp7gb>한국어</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.DC4zszI0.js"></script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#questions-to-ask" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Questions to ask</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#guide" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Guide</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-1-write-the-decision-the-constraints-and-the-objective-in-plant-terms" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 1: write the decision, the constraints and the objective in plant terms</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-2-check-whether-it-is-a-product-mix-and-look-for-signs-of-another-shape" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 2: check whether it is a product mix, and look for signs of another shape</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-3-write-the-model" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 3: write the model</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-4-choose-a-solver-solve-and-read-three-things" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 4: choose a solver, solve, and read three things</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-5-check-the-answer-independently" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 5: check the answer independently</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-6-report-each-shadow-price-with-its-range" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 6: report each shadow price with its range</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#worked-example" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Worked example</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#card-1-product-mix-and-shadow-prices" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Card 1: product mix and shadow prices</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#checks" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Checks</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#sources" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sources</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#code" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Code</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#questions-to-ask" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Questions to ask</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#guide" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Guide</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-1-write-the-decision-the-constraints-and-the-objective-in-plant-terms" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 1: write the decision, the constraints and the objective in plant terms</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-2-check-whether-it-is-a-product-mix-and-look-for-signs-of-another-shape" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 2: check whether it is a product mix, and look for signs of another shape</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-3-write-the-model" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 3: write the model</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-4-choose-a-solver-solve-and-read-three-things" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 4: choose a solver, solve, and read three things</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-5-check-the-answer-independently" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 5: check the answer independently</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-6-report-each-shadow-price-with-its-range" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 6: report each shadow price with its range</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#worked-example" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Worked example</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#card-1-product-mix-and-shadow-prices" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Card 1: product mix and shadow prices</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#checks" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Checks</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#sources" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sources</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#code" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Code</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Which OR problem is your production problem?</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p class="guide-facts not-content" data-pagefind-ignore="all" data-astro-cid-el2bjqnc>Production · Kay Park · updated 2026-11-27</p><aside class="ai-panel not-content" data-ai-panel data-pagefind-ignore="all" aria-label="For your AI · which-or-problem/SKILL.md" data-astro-cid-s6i5f6cz><div class="head" data-astro-cid-s6i5f6cz><span class="label" data-astro-cid-s6i5f6cz>For your AI · <code data-astro-cid-s6i5f6cz>which-or-problem/SKILL.md</code></span><span class="actions" data-astro-cid-s6i5f6cz><a class="btn" href="/skills/en/which-or-problem/SKILL.md" download data-astro-cid-s6i5f6cz>Download</a><button type="button" class="btn" data-copy data-done="Copied SKILL.md." data-failed="Could not copy. Use Download instead." hidden data-astro-cid-s6i5f6cz>Copy</button></span></div><pre class="excerpt" data-astro-cid-s6i5f6cz>---
+name: which-or-problem
+description: &quot;Use when a production planning problem (what to make, how much, with limited capacity) has to be matched to an OR model before it is solved: writing the decision, the constraints and the objective in plant terms, checking whether it is a product mix under limited capacity (an LP) and saying so when it is not, solving the LP and reading the plan and the shadow prices, checking the answer by re-solving, by the dual LP and with a second solver, and reporting each shadow price with its valid range.&quot;
+license: CC-BY-4.0
+---
+
+# Which OR problem is your production problem?
+…</pre><pre class="full" data-ai-full hidden data-astro-cid-s6i5f6cz>---
+name: which-or-problem
+description: &quot;Use when a production planning problem (what to make, how much, with limited capacity) has to be matched to an OR model before it is solved: writing the decision, the constraints and the objective in plant terms, checking whether it is a product mix under limited capacity (an LP) and saying so when it is not, solving the LP and reading the plan and the shadow prices, checking the answer by re-solving, by the dual LP and with a second solver, and reporting each shadow price with its valid range.&quot;
+license: CC-BY-4.0
+---
+
+# Which OR problem is your production problem?
+
+## Questions to ask
+
+Ask these of the production problem, and of the person who hands it to you, before you choose a model or a solver. On the floor it often comes in this form: there are more orders than the line has hours for, so which products should those hours be assigned to, and how much more profit would one more machine-hour bring?
+
+1. **What is decided?** How many of each product to make in one period, or which job runs on which machine and when? Write down the unit and the period of the decision as well.
+2. **What limits that decision?** Write down everything that is limited, such as the available hours of each machine group, material limits and demand caps. Check also how much of each resource is available, and how much of it one unit of each product uses.
+3. **What is maximised or minimised?** Check whether it is profit or cost, and how much it is per unit of each product.
+4. **Is it proportional to quantity?** If you double a quantity, do its hours and its profit double too? Are there setups, minimum lots, or decisions that choose whether to do something at all?
+5. **Where is the bottleneck, and what is one unit of that resource worth?** Knowing how much profit one more hour on the bottleneck machine group brings lets you put a number on the value of overtime or outsourcing.
+6. **Over what range does that value hold?** A value that holds for one more hour is not guaranteed to hold for ten more hours.
+7. **What checked the answer?** Apart from the solver reporting an optimum, is there an independent check, such as re-solving, the dual problem or a second solver?
+
+## Guide
+
+Before you turn a production problem into an OR (operations research) model, settle what shape it is. The shape of an OR problem is set by three things: what is decided (the decision variables), what limits that decision (the constraints), and what is maximised or minimised (the objective). Written in plant terms, these three show which model fits.
+
+The one shape this guide covers so far is the product mix under limited capacity, which is solved as an LP (linear programming). Other shapes exist, and the cards that work through them (learning material that holds a small example and its checks) are added later. Until then, if a problem is not a product mix, this guide only tells you that it is not.
+
+Work through these steps in order, and write each answer down before you start the next.
+
+### Step 1: write the decision, the constraints and the objective in plant terms
+
+Write one sentence for each of the three.
+
+- **Decision:** what is decided, in what unit, over what period.
+- **Constraints:** which resources are limited, how much of each is available, and how much of it one unit of each product uses.
+- **Objective:** what is maximised or minimised, and how much profit or cost one unit of each product carries.
+
+Agree on these three sentences with the person who handed you the problem before you collect any numbers.
+
+### Step 2: check whether it is a product mix, and look for signs of another shape
+
+If all five items below hold, the problem is a product mix under limited capacity.
+
+| Item | For a product mix |
+|---|---|
+| Decision | The quantity of each product made in one period. Order and timing are not decided |
+| Constraints | Limited resources such as the available hours of each machine group, material limits and demand caps. The use of each resource is linear in the quantities |
+| Objective | Maximise profit. The profit per unit of each product stays the same whatever the quantity |
+| Proportionality | Doubling a quantity doubles its hours and its profit. There are no setups |
+| Divisibility | Fractional quantities are acceptable, or quantities are large enough that rounding barely changes the plan |
+
+If, on the other hand, any of the following is present, the problem is not the shape this guide covers. Do not force that part into an LP; write down which sign you found.
+
+- A setup comes with every change of product, there is a minimum lot, or a decision chooses whether to do something at all.
+- Which job runs on which machine and when, that is, order and timing, has to be decided. A product mix model is a plan, not a schedule.
+- The hours or the profit per unit of a product change as the quantity grows, that is, they are not proportional to quantity.
+- Quantities must be whole numbers or batches, and are small enough that rounding changes the plan.
+
+### Step 3: write the model
+
+Write the decision variables, the objective and the constraints as linear expressions. With `x_j` the quantity of product j, `p_j` the profit per unit of product j, `h_ij` the amount of resource i that one unit of product j uses, and `c_i` the amount of resource i available, the model is:
+
+```text
+maximise     Σ_j p_j · x_j
+subject to   Σ_j h_ij · x_j ≤ c_i    (for each resource i)
+             x_j ≥ 0                 (for each product j)
+```
+
+Put the input data in one table. The rows are the resources and the columns the products; each cell holds the use per unit of product, and the last column holds the amount available, each with its unit. A name for each constraint makes the values for each constraint easy to find in the solver&#39;s output.
+
+### Step 4: choose a solver, solve, and read three things
+
+Choose the solver by its licence, how easily it installs and how readable its code is, not by a speed ranking. Published solver benchmarks compare how fast large, hard problems are solved; they do not tell you which solver is better for a small model with a few dozen variables. Pin the versions of the solver and the packages you used, and record them. When a version changes, the interface or the answer can change.
+
+Read three things from the solver&#39;s output.
+
+- The optimal plan (the quantity of each product) and the objective value.
+- The constraints whose available amount is used up, that is, the active constraints. They show where the bottleneck is.
+- The shadow price of each constraint: how much the optimal objective value rises when the right-hand side of that constraint goes up by one unit. It is how much profit one more hour on a bottleneck machine group brings. The shadow price of a constraint with spare capacity is 0.
+
+Solvers differ in the sign convention of shadow prices. A solver that only minimises is given the negated objective, and its shadow prices then come back with the opposite sign. Check the sign before you read them.
+
+### Step 5: check the answer independently
+
+Do not stop at the solver reporting an optimum. Run the checks below, and compare not only the objective value but every variable and every shadow price, within a tolerance fixed in advance. Floating-point error means you look at whether values agree within the tolerance, not at whether they are exactly equal.
+
+- **Feasibility:** check that the plan keeps every constraint and that every quantity is 0 or more.
+- **One-unit increase:** raise the amount available of one resource by one unit, solve again, and see whether the rise in the objective value equals that resource&#39;s shadow price. Do this for each resource.
+- **Dual LP:** solve the dual problem on its own, and see whether its variables equal the shadow prices and whether its objective value equals that of the original problem (strong duality).
+- **A second solver:** export the model to a standard file such as `.mps`, solve it with another solver, and compare.
+- **By hand:** when the plan is a vertex, keep the products whose quantity is 0 at 0. When the number of products with a positive quantity equals the number of active constraints, write the active constraints as equalities and solve them; the solution must equal the plan.
+
+Write down too whether the plan is degenerate. The test below and the hand-solve condition above are standard LP results, and they hold when the plan is a vertex. The simplex method gives a vertex, but an interior-point method may not without a crossover step. Count every limit as a constraint, demand caps included. If the number of products with a positive quantity plus the number of constraints with spare capacity is smaller than the number of constraints, the plan is degenerate [1], and then the shadow prices may not be uniquely determined.
+
+If two solvers disagree, check this before calling either wrong. A degenerate plan can have more than one set of shadow prices, and a product left at 0 that could enter without changing the profit means more than one optimal plan. Then compare the objective values, check that each plan keeps every constraint, and check that each set of shadow prices is feasible for the dual LP with the same objective value. A one-unit re-solve that differs from the shadow price means the range ends within that unit.
+
+### Step 6: report each shadow price with its range
+
+A shadow price holds only while the right-hand side of its constraint stays within a certain range. MIT&#39;s lecture slides [2] put it this way: &quot;The Shadow Price of the i-th constraint is ONLY valid within the RHS range of the i-th constraint.&quot; A one-unit check shows only that the value holds for that one unit; it does not tell you how far the range reaches. When you weigh a larger change, such as several hours of overtime or another machine, find the range with the solver&#39;s ranging, or solve again with the changed amount available. In the report, say whether the range was found, and give it if it was.
+
+## Checks
+
+Run these on your own write-up before you solve the model and before you report the answer:
+
+- It writes the decision, the constraints and the objective in one plant-terms sentence each, and states the unit and the period of the decision.
+- Every limited resource has its use per unit of each product and its amount available, with units.
+- The proportionality and divisibility assumptions have been checked: there are no setups, minimum lots, decisions that choose whether to do something at all, parts that decide order and timing, or whole-number quantities small enough that rounding would change the plan, or, where there are, it says that this is not the shape.
+- The plan keeps every constraint, and every quantity is 0 or more.
+- Every shadow price has been checked by re-solving with a one-unit increase, and the objective value, every variable and every shadow price have been compared with the dual LP or a second solver, within a tolerance fixed in advance. Where they differ, it checks whether the plan is degenerate or has more than one optimum, and compares the objective values, whether each plan is feasible, and whether each set of shadow prices is feasible for the dual LP.
+- The solver&#39;s sign convention has been checked, and whether the plan is a vertex and whether it is degenerate are written down.
+- Each reported shadow price says whether its valid range was found, and gives the range if it was.
+- The versions of the solver and packages used are pinned and recorded.
+
+## Limits
+
+Keep these limits in mind when you rely on this guide:
+
+- The one shape this guide covers so far is the product mix under limited capacity. For any other shape, it only tells you that the problem is not this shape.
+- The division into shapes is this guide&#39;s working frame, not a standard classification.
+- An LP assumes that hours and profit are proportional to quantity, and does not cover setups. A product mix model is a plan, not a schedule.
+- An LP can return fractional quantities, and rounding them can break a constraint or lose the optimum.
+- A shadow price holds only while the right-hand side of its constraint stays within a certain range. A change beyond the range has to be solved again.
+- A model&#39;s answer is only as right as its input data. This guide does not tell you whether the hours and the profit per product are right.
+- A worked example on one small problem shows the method, not a result that carries over to another line.
+</pre><p class="note" data-astro-cid-s6i5f6cz>This page&#39;s questions, guide, checks and limits, written for an AI assistant to follow.</p><p class="status" data-copy-status role="status" aria-live="polite" data-astro-cid-s6i5f6cz></p></aside><script type="module" src="/_astro/AiFilePanel.astro_astro_type_script_index_0_lang.CqvUsMAj.js"></script><div class="sl-heading-wrapper level-h2"><h2 id="questions-to-ask">Questions to ask</h2><a class="sl-anchor-link" href="#questions-to-ask"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Questions to ask”</span></a></div>
+<p>Ask these of the production problem, and of the person who hands it to you, before you choose a model or a solver. On the floor it often comes in this form: there are more orders than the line has hours for, so which products should those hours be assigned to, and how much more profit would one more machine-hour bring?</p>
+<ol>
+<li><strong>What is decided?</strong> How many of each product to make in one period, or which job runs on which machine and when? Write down the unit and the period of the decision as well.</li>
+<li><strong>What limits that decision?</strong> Write down everything that is limited, such as the available hours of each machine group, material limits and demand caps. Check also how much of each resource is available, and how much of it one unit of each product uses.</li>
+<li><strong>What is maximised or minimised?</strong> Check whether it is profit or cost, and how much it is per unit of each product.</li>
+<li><strong>Is it proportional to quantity?</strong> If you double a quantity, do its hours and its profit double too? Are there setups, minimum lots, or decisions that choose whether to do something at all?</li>
+<li><strong>Where is the bottleneck, and what is one unit of that resource worth?</strong> Knowing how much profit one more hour on the bottleneck machine group brings lets you put a number on the value of overtime or outsourcing.</li>
+<li><strong>Over what range does that value hold?</strong> A value that holds for one more hour is not guaranteed to hold for ten more hours.</li>
+<li><strong>What checked the answer?</strong> Apart from the solver reporting an optimum, is there an independent check, such as re-solving, the dual problem or a second solver?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="guide">Guide</h2><a class="sl-anchor-link" href="#guide"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Guide”</span></a></div>
+<p>Before you turn a production problem into an OR (operations research) model, settle what shape it is. The shape of an OR problem is set by three things: what is decided (the decision variables), what limits that decision (the constraints), and what is maximised or minimised (the objective). Written in plant terms, these three show which model fits.</p>
+<p>The one shape this guide covers so far is the product mix under limited capacity, which is solved as an LP (linear programming). Other shapes exist, and the cards that work through them (learning material that holds a small example and its checks) are added later. Until then, if a problem is not a product mix, this guide only tells you that it is not.</p>
+<p>Work through these steps in order, and write each answer down before you start the next.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1-write-the-decision-the-constraints-and-the-objective-in-plant-terms">Step 1: write the decision, the constraints and the objective in plant terms</h3><a class="sl-anchor-link" href="#step-1-write-the-decision-the-constraints-and-the-objective-in-plant-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 1: write the decision, the constraints and the objective in plant terms”</span></a></div>
+<p>Write one sentence for each of the three.</p>
+<ul>
+<li><strong>Decision:</strong> what is decided, in what unit, over what period.</li>
+<li><strong>Constraints:</strong> which resources are limited, how much of each is available, and how much of it one unit of each product uses.</li>
+<li><strong>Objective:</strong> what is maximised or minimised, and how much profit or cost one unit of each product carries.</li>
+</ul>
+<p>Agree on these three sentences with the person who handed you the problem before you collect any numbers.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2-check-whether-it-is-a-product-mix-and-look-for-signs-of-another-shape">Step 2: check whether it is a product mix, and look for signs of another shape</h3><a class="sl-anchor-link" href="#step-2-check-whether-it-is-a-product-mix-and-look-for-signs-of-another-shape"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 2: check whether it is a product mix, and look for signs of another shape”</span></a></div>
+<p>If all five items below hold, the problem is a product mix under limited capacity.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>For a product mix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision</td>
+<td>The quantity of each product made in one period. Order and timing are not decided</td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td>Limited resources such as the available hours of each machine group, material limits and demand caps. The use of each resource is linear in the quantities</td>
+</tr>
+<tr>
+<td>Objective</td>
+<td>Maximise profit. The profit per unit of each product stays the same whatever the quantity</td>
+</tr>
+<tr>
+<td>Proportionality</td>
+<td>Doubling a quantity doubles its hours and its profit. There are no setups</td>
+</tr>
+<tr>
+<td>Divisibility</td>
+<td>Fractional quantities are acceptable, or quantities are large enough that rounding barely changes the plan</td>
+</tr>
+</tbody>
+</table>
+<p>If, on the other hand, any of the following is present, the problem is not the shape this guide covers. Do not force that part into an LP; write down which sign you found.</p>
+<ul>
+<li>A setup comes with every change of product, there is a minimum lot, or a decision chooses whether to do something at all.</li>
+<li>Which job runs on which machine and when, that is, order and timing, has to be decided. A product mix model is a plan, not a schedule.</li>
+<li>The hours or the profit per unit of a product change as the quantity grows, that is, they are not proportional to quantity.</li>
+<li>Quantities must be whole numbers or batches, and are small enough that rounding changes the plan.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3-write-the-model">Step 3: write the model</h3><a class="sl-anchor-link" href="#step-3-write-the-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 3: write the model”</span></a></div>
+<p>Write the decision variables, the objective and the constraints as linear expressions. With <code dir="auto">x_j</code> the quantity of product j, <code dir="auto">p_j</code> the profit per unit of product j, <code dir="auto">h_ij</code> the amount of resource i that one unit of product j uses, and <code dir="auto">c_i</code> the amount of resource i available, the model is:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">maximise     Σ_j p_j · x_j</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">subject to   Σ_j h_ij · x_j ≤ c_i    (for each resource i)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">             </span></span><span style="--0:#d6deeb;--1:#403f53">x_j ≥ 0                 (for each product j)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="maximise     Σ_j p_j · x_jsubject to   Σ_j h_ij · x_j ≤ c_i    (for each resource i)             x_j ≥ 0                 (for each product j)"><div></div></button></div></figure></div>
+<p>Put the input data in one table. The rows are the resources and the columns the products; each cell holds the use per unit of product, and the last column holds the amount available, each with its unit. A name for each constraint makes the values for each constraint easy to find in the solver’s output.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-4-choose-a-solver-solve-and-read-three-things">Step 4: choose a solver, solve, and read three things</h3><a class="sl-anchor-link" href="#step-4-choose-a-solver-solve-and-read-three-things"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 4: choose a solver, solve, and read three things”</span></a></div>
+<p>Choose the solver by its licence, how easily it installs and how readable its code is, not by a speed ranking. Published solver benchmarks compare how fast large, hard problems are solved; they do not tell you which solver is better for a small model with a few dozen variables. Pin the versions of the solver and the packages you used, and record them. When a version changes, the interface or the answer can change.</p>
+<p>Read three things from the solver’s output.</p>
+<ul>
+<li>The optimal plan (the quantity of each product) and the objective value.</li>
+<li>The constraints whose available amount is used up, that is, the active constraints. They show where the bottleneck is.</li>
+<li>The shadow price of each constraint: how much the optimal objective value rises when the right-hand side of that constraint goes up by one unit. It is how much profit one more hour on a bottleneck machine group brings. The shadow price of a constraint with spare capacity is 0.</li>
+</ul>
+<p>Solvers differ in the sign convention of shadow prices. A solver that only minimises is given the negated objective, and its shadow prices then come back with the opposite sign. Check the sign before you read them.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-5-check-the-answer-independently">Step 5: check the answer independently</h3><a class="sl-anchor-link" href="#step-5-check-the-answer-independently"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 5: check the answer independently”</span></a></div>
+<p>Do not stop at the solver reporting an optimum. Run the checks below, and compare not only the objective value but every variable and every shadow price, within a tolerance fixed in advance. Floating-point error means you look at whether values agree within the tolerance, not at whether they are exactly equal.</p>
+<ul>
+<li><strong>Feasibility:</strong> check that the plan keeps every constraint and that every quantity is 0 or more.</li>
+<li><strong>One-unit increase:</strong> raise the amount available of one resource by one unit, solve again, and see whether the rise in the objective value equals that resource’s shadow price. Do this for each resource.</li>
+<li><strong>Dual LP:</strong> solve the dual problem on its own, and see whether its variables equal the shadow prices and whether its objective value equals that of the original problem (strong duality).</li>
+<li><strong>A second solver:</strong> export the model to a standard file such as <code dir="auto">.mps</code>, solve it with another solver, and compare.</li>
+<li><strong>By hand:</strong> when the plan is a vertex, keep the products whose quantity is 0 at 0. When the number of products with a positive quantity equals the number of active constraints, write the active constraints as equalities and solve them; the solution must equal the plan.</li>
+</ul>
+<p>Write down too whether the plan is degenerate. The test below and the hand-solve condition above are standard LP results, and they hold when the plan is a vertex. The simplex method gives a vertex, but an interior-point method may not without a crossover step. Count every limit as a constraint, demand caps included. If the number of products with a positive quantity plus the number of constraints with spare capacity is smaller than the number of constraints, the plan is degenerate [1], and then the shadow prices may not be uniquely determined.</p>
+<p>If two solvers disagree, check this before calling either wrong. A degenerate plan can have more than one set of shadow prices, and a product left at 0 that could enter without changing the profit means more than one optimal plan. Then compare the objective values, check that each plan keeps every constraint, and check that each set of shadow prices is feasible for the dual LP with the same objective value. A one-unit re-solve that differs from the shadow price means the range ends within that unit.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-6-report-each-shadow-price-with-its-range">Step 6: report each shadow price with its range</h3><a class="sl-anchor-link" href="#step-6-report-each-shadow-price-with-its-range"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 6: report each shadow price with its range”</span></a></div>
+<p>A shadow price holds only while the right-hand side of its constraint stays within a certain range. MIT’s lecture slides [2] put it this way: “The Shadow Price of the i-th constraint is ONLY valid within the RHS range of the i-th constraint.” A one-unit check shows only that the value holds for that one unit; it does not tell you how far the range reaches. When you weigh a larger change, such as several hours of overtime or another machine, find the range with the solver’s ranging, or solve again with the changed amount available. In the report, say whether the range was found, and give it if it was.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="worked-example">Worked example</h2><a class="sl-anchor-link" href="#worked-example"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Worked example”</span></a></div>
+<p>The worked examples in this guide come from OR cards. A card is learning material that works one problem shape through a small example and checks the answer in several ways. For now this guide holds one card. More cards, starting with one on WIP and dispatching, are added after review.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="card-1-product-mix-and-shadow-prices">Card 1: product mix and shadow prices</h3><a class="sl-anchor-link" href="#card-1-product-mix-and-shadow-prices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Card 1: product mix and shadow prices”</span></a></div>
+<p>The numbers in the example are invented, textbook-style values, not real data.</p>
+<p>There are more orders than the line has hours for. Products A, B and C have to share the running hours of three machine groups. The decision is how many of each product to make for the greatest profit. The more important question is how much more profit one more hour on the bottleneck machine group would bring.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="steps-1-and-2-the-decision-the-constraints-the-objective-and-the-shape">Steps 1 and 2: the decision, the constraints, the objective and the shape</h4><a class="sl-anchor-link" href="#steps-1-and-2-the-decision-the-constraints-the-objective-and-the-shape"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Steps 1 and 2: the decision, the constraints, the objective and the shape”</span></a></div>
+<p>The decision is the quantities of products A, B and C; order and timing are not decided. The constraints are the available hours of the three machine groups, and there are no demand caps. The objective is to maximise profit, and the profit per unit is 40 for A, 30 for B and 50 for C. Profit and hours per product are assumed proportional to quantity, and setups are not covered. Fractional quantities are taken as acceptable here. All five items hold and there is no sign of another shape, so the problem is a product mix.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="step-3-the-model">Step 3: the model</h4><a class="sl-anchor-link" href="#step-3-the-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 3: the model”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Machine group</th>
+<th>Hours per unit of A (h)</th>
+<th>Hours per unit of B (h)</th>
+<th>Hours per unit of C (h)</th>
+<th>Available hours (h)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group 1</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Group 2</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Group 3</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>90</td>
+</tr>
+</tbody>
+</table>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">maximise     40A + 30B + 50C</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">subject to   2A +  B + 3C ≤ 100    (group 1)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">              </span></span><span style="--0:#d6deeb;--1:#403f53">A + 2B + 2C ≤  80    (group 2)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">             </span></span><span style="--0:#d6deeb;--1:#403f53">3A +  B +  C ≤  90    (group 3)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">             </span></span><span style="--0:#d6deeb;--1:#403f53">A, B, C ≥ 0</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="maximise     40A + 30B + 50Csubject to   2A +  B + 3C ≤ 100    (group 1)              A + 2B + 2C ≤  80    (group 2)             3A +  B +  C ≤  90    (group 3)             A, B, C ≥ 0"><div></div></button></div></figure></div>
+<p>The variables, the objective and the constraints are all linear, so this is an LP, and the model is a plan, not a schedule.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="step-4-solving-and-reading">Step 4: solving and reading</h4><a class="sl-anchor-link" href="#step-4-solving-and-reading"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 4: solving and reading”</span></a></div>
+<p>The model was built in discopt 0.12.0 [3] (the modelling layer) and solved by discopt. The same model was exported as an <code dir="auto">.mps</code> file and solved by HiGHS 1.16.0 [4] (highspy), and the same data was also solved with SciPy 1.18.1’s <code dir="auto">linprog(method="highs")</code> [5] and with PuLP 4.2.0 [6] and HiGHS. discopt is a young package at a 0.x version, with frequent releases and a single main author. So its version is pinned exactly, and the exported file is solved again with another solver. PuLP 4.2.0 changed its interface, so most PuLP examples on the internet did not run as they were. Its documentation page showed version 4.3.0, so the documentation also had to be checked against the installed version. At this size the solvers do not differ in speed. The Mittelmann benchmarks [7] (checked 2026-11-14) compare how fast large, hard problems are solved, and do not rank small models such as this example.</p>
+<p>The optimal plan is 20 of A, 15 of B and 15 of C, and the greatest profit is 2000. The plan came out in whole numbers, so no rounding is needed. All the available hours of the three machine groups are used. The shadow prices are 10 per hour for group 1, 8 for group 2 and 4 for group 3. One more hour on group 1 raises the profit by 10, and one more hour on group 3 by 4. The bottleneck order is group 1, then 2, then 3.</p>
+<p>SciPy’s linprog only minimises, so the script gave it the negated profit and flipped the sign of its shadow prices. discopt, and HiGHS reading the <code dir="auto">.mps</code> file, which states MAX, needed no sign flip.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="step-5-the-checks">Step 5: the checks</h4><a class="sl-anchor-link" href="#step-5-the-checks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 5: the checks”</span></a></div>
+<p>Every check below compared not only the objective value but every variable and every shadow price, at a tolerance of 1e-9, and every check passed.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-hour increase</td>
+<td>Adding 1 hour to the available hours of group 1, 2 and 3 in turn and solving again gives profit gains of 10, 8 and 4, equal to the shadow prices</td>
+</tr>
+<tr>
+<td>Dual LP</td>
+<td>Solving the dual problem on its own gives dual variables of 10, 8 and 4 and an objective value of 2000, equal to the original problem (strong duality)</td>
+</tr>
+<tr>
+<td>By hand</td>
+<td>All three machine groups use all their hours, so solving the 3×3 system of equations gives 20, 15 and 15</td>
+</tr>
+<tr>
+<td>Exported <code dir="auto">.mps</code> file</td>
+<td>Solved directly by HiGHS: plan 20, 15, 15, profit 2000, shadow prices 10, 8, 4, the same as discopt</td>
+</tr>
+<tr>
+<td>SciPy <code dir="auto">linprog</code></td>
+<td>Plan 20, 15, 15, profit 2000, shadow prices 10, 8, 4, the same as discopt</td>
+</tr>
+<tr>
+<td>PuLP with HiGHS</td>
+<td>Plan 20, 15, 15, profit 2000, the same as discopt</td>
+</tr>
+</tbody>
+</table>
+<p>The shadow prices PuLP returned were 10, 8 and 3.9999999999999996, which is 4 with floating-point error. That is why values are compared within a tolerance.</p>
+<p>As the hand solve shows, the plan is a vertex, and it is not degenerate. The only constraints are the available hours of the three machine groups; all three are active, and all three products have a positive quantity, so the shadow prices are uniquely determined.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="step-6-the-range">Step 6: the range</h4><a class="sl-anchor-link" href="#step-6-the-range"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 6: the range”</span></a></div>
+<p>The example did not find the valid range of the shadow prices. The one-hour increase lies within the range, as the re-solve in Step 5 shows. How far the range reaches, this example cannot tell.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="scale">Scale</h4><a class="sl-anchor-link" href="#scale"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Scale”</span></a></div>
+<p>The variables grow with the number of products n and the constraints with the number of machine groups m, while the coefficients number n × m, so they grow with the product of the two. The coefficient matrix of a real line is sparse and holds different values, so what this example shows at its size does not carry over to a real line as it is.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="what-this-example-does-not-show">What this example does not show</h4><a class="sl-anchor-link" href="#what-this-example-does-not-show"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What this example does not show”</span></a></div>
+<ul>
+<li>It is an invented example with 3 variables and 3 constraints. It does not show real scale, noise in the data or demand caps.</li>
+<li>It assumes that hours and profit are proportional to quantity, and does not cover setups.</li>
+<li>It did not find the valid range of the shadow prices.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="checks">Checks</h2><a class="sl-anchor-link" href="#checks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Checks”</span></a></div>
+<p>Run these on your own write-up before you solve the model and before you report the answer:</p>
+<ul>
+<li>It writes the decision, the constraints and the objective in one plant-terms sentence each, and states the unit and the period of the decision.</li>
+<li>Every limited resource has its use per unit of each product and its amount available, with units.</li>
+<li>The proportionality and divisibility assumptions have been checked: there are no setups, minimum lots, decisions that choose whether to do something at all, parts that decide order and timing, or whole-number quantities small enough that rounding would change the plan, or, where there are, it says that this is not the shape.</li>
+<li>The plan keeps every constraint, and every quantity is 0 or more.</li>
+<li>Every shadow price has been checked by re-solving with a one-unit increase, and the objective value, every variable and every shadow price have been compared with the dual LP or a second solver, within a tolerance fixed in advance. Where they differ, it checks whether the plan is degenerate or has more than one optimum, and compares the objective values, whether each plan is feasible, and whether each set of shadow prices is feasible for the dual LP.</li>
+<li>The solver’s sign convention has been checked, and whether the plan is a vertex and whether it is degenerate are written down.</li>
+<li>Each reported shadow price says whether its valid range was found, and gives the range if it was.</li>
+<li>The versions of the solver and packages used are pinned and recorded.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="limits">Limits</h2><a class="sl-anchor-link" href="#limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Limits”</span></a></div>
+<p>Keep these limits in mind when you rely on this guide:</p>
+<ul>
+<li>The one shape this guide covers so far is the product mix under limited capacity. For any other shape, it only tells you that the problem is not this shape.</li>
+<li>The division into shapes is this guide’s working frame, not a standard classification.</li>
+<li>An LP assumes that hours and profit are proportional to quantity, and does not cover setups. A product mix model is a plan, not a schedule.</li>
+<li>An LP can return fractional quantities, and rounding them can break a constraint or lose the optimum.</li>
+<li>A shadow price holds only while the right-hand side of its constraint stays within a certain range. A change beyond the range has to be solved again.</li>
+<li>A model’s answer is only as right as its input data. This guide does not tell you whether the hours and the profit per product are right.</li>
+<li>A worked example on one small problem shows the method, not a result that carries over to another line.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="sources">Sources</h2><a class="sl-anchor-link" href="#sources"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sources”</span></a></div>
+<ul>
+<li>
+<p>[1] J. Orlin and E. Nasrabadi. (2013, Feb.) The simplex method 2. MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. Accessed Nov. 29, 2026. [Online]. Available: <a href="https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec5/">https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec5/</a><br>
+Page 25 defines a tableau as degenerate when one of its basic variables is 0 (when a right-hand side is 0): “If one of the basic variables is 0 (RHS is 0), we say that the tableau is degenerate.” The degeneracy test in Step 5 follows from this definition; the hand-solve condition is a standard LP result about vertex solutions.</p>
+</li>
+<li>
+<p>[2] J. Orlin and E. Nasrabadi. (2013, Feb.) Sensitivity analysis and shadow prices. MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. Accessed Nov. 29, 2026. [Online]. Available: <a href="https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec6/">https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec6/</a><br>
+The slides run to 50 pages: pages 4-8 set up a product mix LP (a fictional case), page 24 gives the definition of the shadow price and the sentence quoted in Step 6, and pages 25-29 cover the valid range and its use, and explain that the shadow price of a constraint with spare capacity is 0. The slides work from the sensitivity report of a spreadsheet solver (Excel).</p>
+</li>
+<li>
+<p>[3] J. Kitchin. discopt. PyPI. Accessed Nov. 29, 2026. [Online]. Available: <a href="https://pypi.org/project/discopt/">https://pypi.org/project/discopt/</a><br>
+EPL-2.0.</p>
+</li>
+<li>
+<p>[4] The HiGHS team. HiGHS. highs.dev. Accessed Nov. 29, 2026. [Online]. Available: <a href="https://highs.dev/">https://highs.dev/</a><br>
+MIT licence.</p>
+</li>
+<li>
+<p>[5] The SciPy community. scipy.optimize.linprog. SciPy documentation. Accessed Nov. 29, 2026. [Online]. Available: <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html">https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html</a></p>
+</li>
+<li>
+<p>[6] The PuLP documentation team. PuLP. PuLP documentation. Accessed Nov. 29, 2026. [Online]. Available: <a href="https://coin-or.github.io/pulp/">https://coin-or.github.io/pulp/</a><br>
+MIT licence.</p>
+</li>
+<li>
+<p>[7] H. Mittelmann. Benchmarks for Optimization Software. Decision Tree for Optimization Software. Accessed Nov. 14, 2026. [Online]. Available: <a href="https://plato.asu.edu/bench.html">https://plato.asu.edu/bench.html</a></p>
+</li>
+<li>
+<p>Teaching material: MIT OpenCourseWare 15.053 Optimization Methods in Management Science, Spring 2013, James Orlin (MIT Sloan). Its licence is CC BY-NC-SA 4.0. <!-- not a reference --></p>
+</li>
+<li>
+<p>The numbers in the worked example are invented, textbook-style values, not real data. <!-- not a reference --></p>
+</li>
+<li>
+<p>The example and the checks of card 1 were made by a Claude session, and the author reviewed and approved them. <!-- not a reference --></p>
+</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="code">Code</h2><a class="sl-anchor-link" href="#code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Code”</span></a></div>
+<p>The code of every OR card, card 1 included, is public: <a href="https://github.com/ie-on-ai/or-cards">https://github.com/ie-on-ai/or-cards</a></p>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/en/guides/testing-a-floor-heating-model/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Testing a floor-heating model against a measured house: fix the rules first, then read two verdicts</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

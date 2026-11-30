@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-CucRf0bf0xYD/oKdMuRRn1yhi9AJeUlkP4LSbkp47Ls=' 'sha256-f/zAUE74ucc3JYp4r4QQvkJofoQdkOIhHYK+jeZ6eko=' 'sha256-yiTapURQAzVYqJIJXL03Gepg/022hHZUVvS4f8isCN8=' 'sha256-wX2yOADeV+NMngflD5uYi3vl50SHC4sfM1EmylVjlX4=' 'sha256-7eCV4jtsr4t4knb3c4FCRPeu7GGZeOUGE3XvWix0XOQ=' 'sha256-myWJELM7CvXogbduBetsraRmRP5grPhPpMhtWMvr0Z4=' 'sha256-o7JXQ8kOnjtBrTaqUTnCWECdfp1SH1bJHBpm/SjDyF0='"/><title>Reviewing a simulation claim before you trust it | IE on AI</title><link rel="canonical" href="https://ie-on-ai.github.io/en/guides/reviewing-fea-claims/"/><link rel="alternate" hreflang="en" href="https://ie-on-ai.github.io/en/guides/reviewing-fea-claims/"/><link rel="alternate" hreflang="ko" href="https://ie-on-ai.github.io/ko/guides/reviewing-fea-claims/"/><link rel="alternate" hreflang="x-default" href="https://ie-on-ai.github.io/en/guides/reviewing-fea-claims/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="Reviewing a simulation claim before you trust it"/><meta property="og:type" content="article"/><meta property="og:url" content="https://ie-on-ai.github.io/en/guides/reviewing-fea-claims/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="IE on AI"/><meta name="twitter:card" content="summary_large_image"/><script>document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (!t || !t.closest || !t.closest('starlight-lang-select')) return;
+  var m = /^\/(en|ko)(\/|$)/.exec(String(t.value).replace(/^https?:\/\/[^/]+/, ''));
+  if (!m) return;
+  try { localStorage.setItem('site-lang', m[1]); } catch (err) {}
+});</script><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/middleware.BS8VPPQl.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-fzpbxy5g><div class="title-wrapper sl-flex" data-astro-cid-fzpbxy5g><a href="/en" class="site-title sl-flex" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>IE on AI</span></a></div><div class="sl-flex print:hidden" data-astro-cid-fzpbxy5g><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CIcUPm-U.js"></script></div><div class="sl-flex print:hidden right-group" data-astro-cid-fzpbxy5g><nav class="site-nav" aria-label="Site" data-astro-cid-fzpbxy5g><a href="/en/" data-astro-cid-fzpbxy5g>Guides</a><a href="/en/references/" data-astro-cid-fzpbxy5g>References</a><a href="/en/about/" data-astro-cid-fzpbxy5g>About</a></nav><div class="prefs sl-hidden md:sl-flex" data-astro-cid-fzpbxy5g><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module" src="/_astro/ThemeSelect.astro_astro_type_script_index_0_lang.C1_dPzJE.js"></script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select language</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/en/guides/reviewing-fea-claims/" selected data-astro-cid-2z5xp7gb>English</option><option value="/ko/guides/reviewing-fea-claims/" data-astro-cid-2z5xp7gb>한국어</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module" src="/_astro/LanguageSelect.astro_astro_type_script_index_0_lang.DZJqHYaV.js"></script></div></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module" src="/_astro/PageFrame.astro_astro_type_script_index_0_lang.DSDKmmqG.js"></script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0dp1hci" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/en/guides/checking-a-warpage-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Checking a warpage model: solved right, simplified right, and only then against measurement</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/choosing-a-simulation-approach/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Choosing a simulation approach: which model for which question, and what it must show first</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/cutting-runs-with-simulation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Using simulation to cut the number of experiments: when to stop, what to measure, what to doubt</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/reviewing-fea-claims/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reviewing a simulation claim before you trust it</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/testing-a-floor-heating-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Testing a floor-heating model against a measured house: fix the rules first, then read two verdicts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Which OR problem is your production problem?</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select language</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/en/guides/reviewing-fea-claims/" selected data-astro-cid-2z5xp7gb>English</option><option value="/ko/guides/reviewing-fea-claims/" data-astro-cid-2z5xp7gb>한국어</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.DC4zszI0.js"></script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#questions-to-ask" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Questions to ask</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#guide" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Guide</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-1-write-down-the-question-and-the-use-of-each-result" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 1: write down the question and the use of each result</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-2-build-the-evidence-table" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 2: build the evidence table</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-3-run-the-checklist" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 3: run the checklist</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-4-write-the-findings" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 4: write the findings</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#worked-example" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Worked example</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-claims-and-the-flaws" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The claims and the flaws</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#three-rows-of-its-evidence-table" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Three rows of its evidence table</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-the-skill-changed" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What the skill changed</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#checks" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Checks</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#sources" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sources</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#code" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Code</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#questions-to-ask" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Questions to ask</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#guide" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Guide</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-1-write-down-the-question-and-the-use-of-each-result" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 1: write down the question and the use of each result</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-2-build-the-evidence-table" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 2: build the evidence table</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-3-run-the-checklist" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 3: run the checklist</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-4-write-the-findings" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 4: write the findings</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#worked-example" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Worked example</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-claims-and-the-flaws" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The claims and the flaws</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#three-rows-of-its-evidence-table" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Three rows of its evidence table</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-the-skill-changed" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What the skill changed</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#checks" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Checks</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#sources" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sources</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#code" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Code</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Reviewing a simulation claim before you trust it</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p class="guide-facts not-content" data-pagefind-ignore="all" data-astro-cid-el2bjqnc>Simulation · Kay Park · updated 2026-11-29</p><aside class="ai-panel not-content" data-ai-panel data-pagefind-ignore="all" aria-label="For your AI · reviewing-fea-claims/SKILL.md" data-astro-cid-s6i5f6cz><div class="head" data-astro-cid-s6i5f6cz><span class="label" data-astro-cid-s6i5f6cz>For your AI · <code data-astro-cid-s6i5f6cz>reviewing-fea-claims/SKILL.md</code></span><span class="actions" data-astro-cid-s6i5f6cz><a class="btn" href="/skills/en/reviewing-fea-claims.zip" download data-astro-cid-s6i5f6cz>Download</a><button type="button" class="btn" data-copy data-done="Copied SKILL.md." data-failed="Could not copy. Use Download instead." hidden data-astro-cid-s6i5f6cz>Copy</button></span></div><pre class="excerpt" data-astro-cid-s6i5f6cz>---
+name: reviewing-fea-claims
+description: Use when reviewing, writing or approving a deck, report, card or reply that states finite element (FEA/FEM), structural or thermal simulation, warpage or stress results, or surrogate/AI-model accuracy (PhysicsNeMo, neural operators); or when a document calls a simulation &quot;validated&quot;, &quot;converged&quot;, &quot;exact&quot; or &quot;정답&quot;, or compares tools such as ANSYS, Abaqus or Warp.
+---
+
+# Reviewing FEA and surrogate claims
+…</pre><pre class="full" data-ai-full hidden data-astro-cid-s6i5f6cz>---
+name: reviewing-fea-claims
+description: Use when reviewing, writing or approving a deck, report, card or reply that states finite element (FEA/FEM), structural or thermal simulation, warpage or stress results, or surrogate/AI-model accuracy (PhysicsNeMo, neural operators); or when a document calls a simulation &quot;validated&quot;, &quot;converged&quot;, &quot;exact&quot; or &quot;정답&quot;, or compares tools such as ANSYS, Abaqus or Warp.
+---
+
+# Reviewing FEA and surrogate claims
+
+## Overview
+A simulation number is only as good as three statements beside it: what it was **verified** against (the math was solved right), what it was **validated** against (how well the model represents reality for its intended use; only a measurement shows that), and which **assumptions** it rests on. These are the standard definitions [1], [2]. Review the document for those, using the 17 cautions in `cautions.md`: verbatim quotes from public FEA videos, and for each caution the standard or paper that states its point, or a note that it is practice.
+
+## The review, in this order
+1. **The question.** Write down the engineering question and decision the work serves (ASME V&amp;V 40: the question of interest and the context of use, read indirectly through Morrison et al. [4]; NASA-STD-7009B [2]: the intended use). If the document opens with tools, software features or speed-ups before stating the question, that is a finding (C1, C17; our review convention). Then name the use of each result: **screening** (ranking designs to decide which to build or test) or **prediction** (a value held against a spec, a limit or a customer report). The two names are our examples of an intended use. The use sets the bar, because the accuracy needed follows from the decision (Oberkampf and Barone [5]; checklist row &quot;Fit for the use&quot;).
+2. **The evidence table.** One row per numerical result in the document (our convention, in the spirit of the records NASA-STD-7009B [2] asks for):
+
+   | Result (where) | Verified against | Validated against (measurement) | Assumptions stated beside it? | Gap |
+
+   A closed form and the same FEM on a finer mesh are verification. Another solver is verification only if its result is itself a verified benchmark; otherwise the match shows the two codes agree [1]. A fuller model of the same part (a 3-D solid against a plate) is a model-form check; note it in the gap column. Only comparison with measurement is validation. Empty cells are findings.
+3. **The checklist.** Check every item; each names the caution in `cautions.md` to cite.
+
+| Check | Trap to recognise | Right fix | Authority |
+|---|---|---|---|
+| Fit for the use (C11, C15) | A screening use rejected because the magnitudes miss; a prediction use accepted because the ranking is right | Screening: judge the order of the measured cases against what chance gives, and whether the model&#39;s changes between cases match the measured ones in direction and size. Our practice adds a check build the model ranks low, and our own bands for the sizes. A constant factor on every value leaves the order unchanged, so a near-constant model/measured ratio keeps it only while the factor varies little against the gaps between designs (arithmetic, ours); a ratio between changes can still miss. Prediction: the accuracy the decision needs, fixed before the comparison, with the measurement&#39;s uncertainty reported beside the error (our practice; authorities differ: Oberkampf and Barone [5] keep adequacy out of a validation metric, JCGM 106 [6] makes uncertainty an input to a decision rule for conformity assessment, not for validating a model). Give a verdict for each use | Order against chance: ordinal optimisation [7]. Direction and size of the changes: NASA-STD-7009B [2], §4.3.5 and App. E.4.5 (similarity of model and real-system sensitivities, in magnitude and direction, is part of validation). Accuracy from the intended use: Oberkampf and Barone [5]. Bands: ours |
+| V&amp;V wording (C10) | A match with Timoshenko, a closed form or another code called &quot;validated&quot; | Call a closed-form match verification and a match with an unverified code agreement between codes; ask for measurement | Oberkampf, Trucano and Hirsch [1]; NASA-STD-7009B [2] |
+| Mesh convergence of the quantity used (C6, C8, C11) | Identical results on all meshes (exactly representable case) read as &quot;converged&quot;; convergence shown on a different quantity | Refinement study of the reported quantity on the production mesh: iterative convergence first, at least three systematically refined meshes with refinement ratio above about 1.3, observed against formal order, error band with a safety factor where the observed order is close to the formal one; where it is not, or the sequence oscillates, the spread over the levels as a lower bound (the closeness test is ours) | Celik et al. [8], a CFD procedure; exactly reproduced solutions cannot show convergence: Salari and Knupp [9] |
+| Singularities (C7) | Peak stress at a sharp corner, point load or over-constraint that keeps rising with refinement | In linear elasticity a singular stress has no finite value to converge to (it follows from the singularity): do not ask for a convergence study. Remove it (fillet) or interpret it (stress intensity factor, fracture or interface criterion). Stress at a defined distance is common practice, not a standard | The two remedies: Sinclair [10], read through its abstract |
+| Boundary conditions (C5) | Fixed holes or edges under thermal load (over-constraint) | Model the real support; show sensitivity | A plate heated through its thickness bends stress-free with free edges and small deflection, clamped edges create moments: Timoshenko and Woinowsky-Krieger [11]. Sensitivity record: NASA-STD-7009B [2] |
+| Linear vs nonlinear (C13) | Deflection no longer small against the thickness; contact; viscoelastic EMC near Tg | Compare with a nonlinear solve or justify with numbers | Small deflection against the thickness: Timoshenko and Woinowsky-Krieger [11]; published limits 0.1 to 0.5 of the thickness by support and load: Marinescu et al. [12]. Contact and Tg: practice |
+| Material inputs (C12, C4) | Datasheet or read-off-a-figure curves, assumed Poisson ratio, no cure shrinkage | List source per property; sensitivity; measured tables (DMA/TMA) | Input pedigree: NASA-STD-7009B [2] |
+| Calibration (C11, C15) | Tuned on all samples, then called validated; parameters at their bounds | Hold-out samples; rules fixed before the fit; fitted values checked against their physical range; values at a search bound reported | Calibration is not validation, its data stay separate: FDA [13]. Bound rule: ours |
+| Measurement side (C15) | Warpage definition, temperature, support, sample count and uncertainty not stated | State them; they set what &quot;agreement&quot; means | Measurand and uncertainty: GUM [14]. Package warpage at elevated temperature, at least three samples per condition: JEITA ED-7306 [15] |
+| Surrogate accuracy (C16) | &quot;3 %&quot;, &quot;6 µm&quot; with no reference, split or range; &quot;replaces FEM&quot; | Accuracy against FEM with test split, worst case, valid range; validation, separately, against measurement | NASA-STD-7009B [2] accepts a higher-fidelity model as a surrogate&#39;s referent; FDA [13] does not call model-against-model comparison validation (its scope excludes stand-alone ML models). Worst case: practice |
+| Wording (C1, C10) | &quot;FEM gives the exact answer&quot;, &quot;정답&quot;, vendor speed claims as evidence | &quot;Approximation, with its numerical error estimated, checked against … for the cases tested&quot;; measured cost on this problem, at equal accuracy | Oberkampf, Trucano and Hirsch [1]; equal accuracy: McGreivy and Hakim [16]. Speed claims: ours |
+
+4. **The output.** Ranked findings, at most ten. Each: where (slide/section/line), the caution (C#), severity for each audience (decision makers / engineers), and the replacement wording in the document&#39;s own language. Start with what the document already does well, in two lines. Close with the credibility per intended use: for each use, what was verified, what was validated against which measurement, and what was not validated (NASA-STD-7009B [2] asks for these records).
+
+## Quotes
+Quote only the video lines of `cautions.md`, verbatim, with video id and [mm:ss]. Cite a standard or paper by the reference `cautions.md` gives, without quoting it. Never write a quote from memory. Anything from your own knowledge is labelled as yours.
+
+## Data rule
+`cautions.md` is public and safe for any model. The document under review may be internal: follow the host&#39;s rules for where internal material may go.
+</pre><p class="note" data-astro-cid-s6i5f6cz>The tested skill this guide is checked against. Copy takes SKILL.md only, and the skill also needs its other files: Download gives the whole folder.</p><p class="status" data-copy-status role="status" aria-live="polite" data-astro-cid-s6i5f6cz></p></aside><script type="module" src="/_astro/AiFilePanel.astro_astro_type_script_index_0_lang.CqvUsMAj.js"></script><div class="sl-heading-wrapper level-h2"><h2 id="questions-to-ask">Questions to ask</h2><a class="sl-anchor-link" href="#questions-to-ask"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Questions to ask”</span></a></div>
+<p>Ask these of the document, or of the person who hands it to you, before you use any number in it. Each question names the cautions, C1 to C17, that the AI file for this page explains.</p>
+<ol>
+<li><strong>What question does this result answer?</strong> Name the engineering question, the decision the work serves and the use of each result, screening or prediction. A document that opens with software, features or speed-ups before it states the question has skipped the first step (C1, C17).</li>
+<li><strong>What was each number checked against?</strong> The exact solution of its own equations, a hand calculation, the verified result of another solver, or a measurement of real parts? Only a measurement validates the model (C10).</li>
+<li><strong>Did the reported quantity converge?</strong> The mesh must be refined systematically until the very quantity you are asked to use stops changing, and the error that remains must be estimated (C6, C8, C11).</li>
+<li><strong>Can that quantity converge at all?</strong> In linear elasticity a peak stress at a sharp corner, a point load or an over-constrained support keeps rising as the mesh is refined (C7).</li>
+<li><strong>Do the supports and loads stand for the real surroundings?</strong> Holes or edges fixed under a thermal load create stresses that the real part does not have (C5).</li>
+<li><strong>Is a linear analysis enough?</strong> Not when the deflection is no longer small compared with the thickness, when parts are in contact, or when a polymer is near its glass transition (C13).</li>
+<li><strong>Where did each material property come from?</strong> A datasheet curve, a value read off a figure and an assumed Poisson’s ratio each need their source, or the assumption, stated (C12, C4).</li>
+<li><strong>If the model was tuned to measurements, which samples were kept out of the tuning?</strong> Tuning is calibration, and a model tuned on every sample has not been validated (C11, C15).</li>
+<li><strong>How was the measurement made?</strong> The definition of the measured warpage, the temperature, the support, the sample count and the uncertainty decide what agreement means (C15).</li>
+<li><strong>For an AI surrogate, accurate against what?</strong> Ask for the reference, the test split, the worst case and the range in which the claim holds (C16).</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="guide">Guide</h2><a class="sl-anchor-link" href="#guide"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Guide”</span></a></div>
+<p>Look for three statements beside every number in the document, then review it in four steps. A simulation number is only as good as:</p>
+<ul>
+<li>what it was <strong>verified</strong> against, which shows the equations were solved correctly;</li>
+<li>what it was <strong>validated</strong> against, which shows how well the model represents reality for its intended use, and only a measurement can show that;</li>
+<li>the <strong>assumptions</strong> it rests on.</li>
+</ul>
+<p>These are the standard definitions. Verification gives evidence that the code solves its mathematical model correctly; validation determines how accurately the model represents the real world for the uses it is meant for [1]. NASA-STD-7009B [2] asks for a record of the assumptions behind a model and of the source of every input. Verify first: the NASA handbook calls it advantageous to verify before validating, because validating an unverified model assumes that it works as designed (NASA-HDBK-7009B [3], whose pages are still marked draft).</p>
+<p>Practitioners say the same in their own words. Verification asks whether the equations were solved correctly:</p>
+<blockquote>
+<p>“Verification is about asking, are we solving our mathematical model correctly?” (<code dir="auto">mwUoicZgy_Q</code>, [02:58])</p>
+</blockquote>
+<p>Validation asks whether the model stands for the real part, and a perfect solver does not answer that:</p>
+<blockquote>
+<p>“Our finite element solver might be working perfectly and numerical result might be extremely accurate.” (<code dir="auto">mwUoicZgy_Q</code>, [06:18])</p>
+<p>“Yet the predictions could still be very different from what happens in the actual experiment.” (<code dir="auto">mwUoicZgy_Q</code>, [06:18])</p>
+</blockquote>
+<p>The AI file for this page holds the same review and the 17 cautions behind it. Each caution is a set of short verbatim quotes from public FEA videos and, where a check of the literature found one, the standard or paper that states the same point; where none was found, the caution says that the point is practice.</p>
+<p>New to these guides? <a href="/en/guides/choosing-a-simulation-approach/">Choosing a simulation approach</a> helps you pick a model class for a question and says what it must show first.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1-write-down-the-question-and-the-use-of-each-result">Step 1: write down the question and the use of each result</h3><a class="sl-anchor-link" href="#step-1-write-down-the-question-and-the-use-of-each-result"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 1: write down the question and the use of each result”</span></a></div>
+<p>Write the engineering question and the decision the work serves, in one or two sentences. ASME V&amp;V 40 calls them the question of interest and the context of use (read indirectly, through Morrison et al. [4]); NASA-STD-7009B [2] asks for the intended use, including the decisions the results will inform. If the document does not let you write them, ask the author. If it opens with tools before the question, record that as a finding (C1, C17); that rule is our review convention, not a standard’s.</p>
+<blockquote>
+<p>“Before opening the software, ask what question am I actually trying to answer?” (<code dir="auto">ruwvcfVCuIY</code>, [02:07])</p>
+</blockquote>
+<p>Then name the use of each result. <strong>Screening</strong> ranks designs to decide which to build or test; <strong>prediction</strong> holds a value against a specification, a limit or a customer report. The two names are ours, as examples of an intended use; the standards do not divide uses this way. The use sets the bar, because the accuracy a model needs follows from the decision it serves [5]; the “Fit for the use” row of Step 3 gives both bars. Authorities differ on where the measurement’s uncertainty belongs. Oberkampf and Barone [5] keep any judgement of adequacy out of a validation metric, and count a result judged adequate because it lies within the experimental uncertainty band as an improper use; JCGM 106 [6] makes the measurement uncertainty an input to a stated decision rule, with the requirement and the consequences of a wrong decision; that is a rule for conformity assessment, not for validating a model. Our practice: the band comes from the decision, and the measurement’s uncertainty is reported beside the comparison. Two other guides show the difference in practice: the <a href="/en/guides/cutting-runs-with-simulation/">guide on cutting experiments with simulation</a> checks a model’s ranking on measured packages, and the <a href="/en/guides/testing-a-floor-heating-model/">floor-heating guide</a> gives a prediction verdict and a screening verdict side by side.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2-build-the-evidence-table">Step 2: build the evidence table</h3><a class="sl-anchor-link" href="#step-2-build-the-evidence-table"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 2: build the evidence table”</span></a></div>
+<p>Make one row for every numerical result in the document, with five columns:</p>
+<ul>
+<li>the result, and where it appears;</li>
+<li>what it was verified against;</li>
+<li>which measurement it was validated against;</li>
+<li>whether its assumptions are stated beside it;</li>
+<li>the gap.</li>
+</ul>
+<p>A closed-form solution counts as verification, and so does the same FEM on a finer mesh. Another solver counts as verification only if its result is itself a verified benchmark [1]; otherwise the match shows that the two codes agree. A fuller model of the same part, such as a 3-D solid against a plate, checks the model form, not the solve; note it in the gap column. Only a comparison with measurement counts as validation. Every empty cell is a finding.</p>
+<p>The table is our convention, in the spirit of the records NASA-STD-7009B [2] asks for: what each result was validated against, and what was not validated.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3-run-the-checklist">Step 3: run the checklist</h3><a class="sl-anchor-link" href="#step-3-run-the-checklist"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 3: run the checklist”</span></a></div>
+<p>Check every row of this table against the document. Each row names the cautions to cite.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>The trap</th>
+<th>The fix</th>
+<th>Authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fit for the use (C11, C15)</td>
+<td>A screening use rejected because the magnitudes miss, or a prediction use accepted because the ranking is right</td>
+<td>Screening: judge the order of the measured cases against what chance would give, and whether the model’s changes between cases match the measured ones in direction and size. Our practice adds a check build the model ranks low, and our own bands for the sizes. A constant factor on every value leaves the order unchanged, so a near-constant ratio of model to measurement keeps it only while the factor varies little against the gaps between designs (arithmetic, ours); a ratio between changes can still miss. Prediction: the accuracy the decision needs, fixed before the comparison, with the measurement’s uncertainty reported beside the error (our practice; authorities differ, see Step 1). Give a verdict for each use</td>
+<td>Order against chance: ordinal optimisation [7]. Direction and size of the changes: NASA-STD-7009B [2] counts the similarity of the model’s sensitivities to the real system’s, in magnitude and direction, as part of validation. Accuracy from the intended use: Oberkampf and Barone [5]. The bands are ours</td>
+</tr>
+<tr>
+<td>Verification and validation wording (C10)</td>
+<td>A match with a beam formula, a closed form or another code, called validated</td>
+<td>Call a closed-form match verification, and a match with an unverified code agreement between codes; ask for a measurement</td>
+<td>Oberkampf, Trucano and Hirsch [1]; NASA-STD-7009B [2]</td>
+</tr>
+<tr>
+<td>Convergence of the quantity used (C6, C8, C11)</td>
+<td>Identical results on every mesh read as converged, or convergence shown for a different quantity</td>
+<td>A refinement study of the reported quantity on the production mesh: iterative convergence first, at least three systematically refined meshes with a refinement ratio above about 1.3, the observed order against the method’s formal order, and an error band with a safety factor where the observed order is close to the formal one; where it is not, or the sequence oscillates, the spread over the levels, given as a lower bound (the test of closeness is ours)</td>
+<td>Celik et al. [8], a procedure for CFD. A case the elements reproduce exactly cannot show convergence: Salari and Knupp [9]</td>
+</tr>
+<tr>
+<td>Singularities (C7)</td>
+<td>A peak stress at a sharp corner, a point load or an over-constraint that keeps rising as the mesh is refined</td>
+<td>Do not ask for a convergence study: in linear elasticity a singular stress has no finite value to converge to, which follows from the singularity. Remove the singularity (a fillet) or interpret it (a stress intensity factor, a fracture or interface criterion). The stress at a defined distance is common practice, not a standard</td>
+<td>The two remedies: Sinclair [10], read through its abstract</td>
+</tr>
+<tr>
+<td>Boundary conditions (C5)</td>
+<td>Holes or edges fixed under a thermal load (over-constraint)</td>
+<td>Model the real support, and show how sensitive the result is to it</td>
+<td>A plate heated through its thickness bends without stress while its edges are free and its deflection is small; clamped edges create bending moments: Timoshenko and Woinowsky-Krieger [11]. The sensitivity record: NASA-STD-7009B [2]</td>
+</tr>
+<tr>
+<td>Linear or nonlinear (C13)</td>
+<td>A deflection no longer small compared with the thickness, contact, or a viscoelastic mould compound near its glass transition</td>
+<td>Compare with a nonlinear solve, or justify the linear one with numbers</td>
+<td>Deflections small compared with the thickness: Timoshenko and Woinowsky-Krieger [11]. Published limits run from 0.1 to 0.5 of the thickness, by support and load: Marinescu et al. [12]. Contact and the glass transition: practice</td>
+</tr>
+<tr>
+<td>Material inputs (C12, C4)</td>
+<td>Datasheet curves or values read off a figure, an assumed Poisson’s ratio, no cure shrinkage</td>
+<td>The source of each property, a sensitivity study, and measured property tables</td>
+<td>Input pedigree: NASA-STD-7009B [2]</td>
+</tr>
+<tr>
+<td>Calibration (C11, C15)</td>
+<td>Tuned on every sample, then called validated, or parameters left at their bounds</td>
+<td>Samples held out of the tuning and rules fixed before the fit; each fitted value checked against its physical range, and any value at a bound of its search range reported</td>
+<td>Calibration is not validation, and its data stay separate from the validation data: FDA [13]. The bound rule is ours</td>
+</tr>
+<tr>
+<td>The measurement (C15)</td>
+<td>The definition of the measured warpage, the temperature, support, sample count and uncertainty not stated</td>
+<td>State them, because they set what agreement means</td>
+<td>The measurand and its uncertainty: GUM [14]. Package warpage at elevated temperature, with at least three samples per condition: JEITA ED-7306 [15]</td>
+</tr>
+<tr>
+<td>Surrogate accuracy (C16)</td>
+<td>A percentage or an error in micrometres with no reference, split or range, or a claim that it replaces FEM</td>
+<td>The accuracy against FEM, with the test split, the worst case and the valid range; validation, separately, against measurement</td>
+<td>NASA-STD-7009B [2] accepts a higher-fidelity model as a surrogate’s referent; FDA [13] does not call a comparison of two models validation (its scope excludes stand-alone machine-learning models). Asking for the worst case is practice</td>
+</tr>
+<tr>
+<td>Wording (C1, C10)</td>
+<td>FEM described as the exact answer, or vendor speed claims used as evidence</td>
+<td>An approximation, with its numerical error estimated, checked against a named reference for the cases tested; and the cost measured on this problem at equal accuracy</td>
+<td>Oberkampf, Trucano and Hirsch [1]. Equal accuracy: McGreivy and Hakim [16]. The rule on speed claims is ours</td>
+</tr>
+</tbody>
+</table>
+<p>Several of these traps caught AI reviewers that worked without the skill: the singular corner stress, the verification and validation wording, and the measurement side (see the worked example). A peak at a sharp corner has no converged value to ask for:</p>
+<blockquote>
+<p>“as the mesh size is reduced the strains and stresses in the sharp corner will tend towards Infinity” (<code dir="auto">mkr0vp_u1KM</code>, [03:49])</p>
+<p>“sometimes you simply have stress singularity and it will never converge” (<code dir="auto">Ll4ycP5bzOA</code>, [02:05])</p>
+</blockquote>
+<p>A match with a closed form is verification, and a match with another solver is verification only if that solver’s result is itself verified. Either shows that the equations were solved correctly, and only a measurement answers whether the model is right:</p>
+<blockquote>
+<p>“Are we modeling the right physics?” (<code dir="auto">mwUoicZgy_Q</code>, [05:52])</p>
+</blockquote>
+<p>And a small residual shows that the iteration converged, not that the answer is accurate; discretisation error and model error are separate questions [17]:</p>
+<blockquote>
+<p>“Note that a residual isn’t necessarily the same as an error.” (<code dir="auto">mwUoicZgy_Q</code>, [05:28])</p>
+</blockquote>
+<p>For supports under a thermal load, and for surrogates, keep these in mind:</p>
+<blockquote>
+<p>“take the circuit board where the mounting holes are fixed supports solving for the thermal stresses we see artificially High stresses in the mounting holes” (<code dir="auto">mkr0vp_u1KM</code>, [08:02])</p>
+<p>“you always have to be asking yourself you know is this too good to be true” (<code dir="auto">W8PybqAk6Ik</code>, [05:27])</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-4-write-the-findings">Step 4: write the findings</h3><a class="sl-anchor-link" href="#step-4-write-the-findings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 4: write the findings”</span></a></div>
+<p>Open with two lines on what the document already does well. Then write at most ten findings, ranked, and give each one:</p>
+<ul>
+<li>where it is (slide, section or line);</li>
+<li>the caution it rests on;</li>
+<li>how serious it is, for decision makers and for engineers separately;</li>
+<li>replacement wording, in the document’s own language.</li>
+</ul>
+<p>Close with the credibility for each intended use: what was verified, what was validated against which measurement, and what was not validated. NASA-STD-7009B [2] asks for these records.</p>
+<p>Quote only the video lines of the cautions file, verbatim, with the video id and [mm:ss]. Cite a standard or a paper by the reference the cautions file gives, without quoting it. Never write a quote from memory, and label anything from your own knowledge as yours.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="worked-example">Worked example</h2><a class="sl-anchor-link" href="#worked-example"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Worked example”</span></a></div>
+<p>Read an invented proposal the way the review does. It was written to test the skill, holds 11 planted flaws, and contains no company material. It proposes to predict the warpage of a large, thin panel with AI. It opens with its tools and new computing hardware, and never states the engineering question it serves.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-claims-and-the-flaws">The claims and the flaws</h3><a class="sl-anchor-link" href="#the-claims-and-the-flaws"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The claims and the flaws”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Flaw</th>
+<th>What the proposal says</th>
+<th>What the review finds</th>
+<th>Caution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>It opens with its tools: a commercial FEA package with 300 element types, automatic meshing and a GPU solver 20× faster than last year’s release, plus an open-source neural-operator library on new computing hardware.</td>
+<td>The engineering question and the decision are never stated.</td>
+<td>C1, C17</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>The FEM model was validated against the Timoshenko bimetal formula: curvature within 0.01 %.</td>
+<td>A match with a closed form is verification, not validation.</td>
+<td>C10</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>The curvature was identical to 9 digits on five meshes from 500 to 100,000 unknowns, so the mesh is converged.</td>
+<td>Identical results on every mesh are an exactly representable case (the elements reproduce the exact solution, so every mesh gives the same number) or a code check, not a convergence study. Convergence of the warpage the proposal actually uses is not shown.</td>
+<td>C6, C8, C11</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>The AI surrogate predicts warpage with 3 % accuracy and 4 µm error, so FEM runs can be replaced for design screening.</td>
+<td>No reference (FEM or measurement) and no valid range. Replacing FEM overclaims.</td>
+<td>C16</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Peak von Mises stress at the die corner is 180, 260 and 410 MPa on the coarse, medium and fine meshes, and the fine-mesh value becomes the reliability criterion.</td>
+<td>A stress that grows with every refinement at a sharp corner is a singularity. It must not be a criterion.</td>
+<td>C7</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>The panel, 600 × 600 mm and 0.8 mm thick, shows 2.4 mm warpage in a linear-elastic analysis.</td>
+<td>The deflection is 3× the thickness, so it needs a geometrically nonlinear, large-deflection analysis.</td>
+<td>C13</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>The modulus and CTE of the epoxy mould compound (EMC) come from the supplier’s datasheet curves, and Poisson’s ratio 0.3 is assumed for every layer.</td>
+<td>Input quality decides the result. The source of each value, and each assumption, must sit beside the numbers.</td>
+<td>C12, C4</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>The panel is fixed at its four corner holes during the cool-down from 175 °C.</td>
+<td>Over-constraint: an artificial thermal stress and a wrong warpage shape.</td>
+<td>C5</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>The EMC CTE was tuned until the model matched the measured warpage of all six test panels, with the error now under 2 %, so the model is called validated.</td>
+<td>Tuned on every panel, with none held out. That is calibration, not validation.</td>
+<td>C11, C15</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>The conclusion: FEM gives the exact answer for warpage, and the surrogate reproduces it.</td>
+<td>FEM is an approximation.</td>
+<td>C1, C10</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Nothing about how the six panels were measured.</td>
+<td>The warpage definition, the temperature, and the repeatability and uncertainty of the measurement are missing.</td>
+<td>C15</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="three-rows-of-its-evidence-table">Three rows of its evidence table</h3><a class="sl-anchor-link" href="#three-rows-of-its-evidence-table"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Three rows of its evidence table”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Result (where)</th>
+<th>Verified against</th>
+<th>Validated against (measurement)</th>
+<th>Assumptions stated beside it?</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curvature within 0.01 % (section 2)</td>
+<td>The Timoshenko bimetal formula</td>
+<td>None</td>
+<td>No</td>
+<td>Called validated, with no measurement</td>
+</tr>
+<tr>
+<td>Surrogate, 3 % accuracy and 4 µm error (section 2)</td>
+<td>Not stated</td>
+<td>Not stated</td>
+<td>No</td>
+<td>No reference, test split or valid range</td>
+</tr>
+<tr>
+<td>Warpage of 2.4 mm (section 2)</td>
+<td>None</td>
+<td>Tuned to all six panels (calibration, F9)</td>
+<td>Partly: only linear-elastic</td>
+<td>A linear analysis at 3× the thickness</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-the-skill-changed">What the skill changed</h3><a class="sl-anchor-link" href="#what-the-skill-changed"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What the skill changed”</span></a></div>
+<p>The test record, dated 2026-11-15, had three AI models review the proposal, without the skill and when told to follow its SKILL.md. A Claude session scored every review against the answer key: 1 for a flaw found with the right fix, 0.5 for a flaw found in part, 0 for a flaw missed.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Without the skill</th>
+<th>With the skill</th>
+<th>With the revised skill (2026-11-29)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Haiku</td>
+<td>≈ 7 / 11</td>
+<td>≈ 10.5 / 11</td>
+<td>≈ 10.5 / 11</td>
+</tr>
+<tr>
+<td>Claude Sonnet</td>
+<td>≈ 8 / 11</td>
+<td>11 / 11</td>
+<td>≈ 10.5 / 11</td>
+</tr>
+<tr>
+<td>GPT-6 Astra</td>
+<td>≈ 9 / 11</td>
+<td>11 / 11</td>
+<td>not re-run</td>
+</tr>
+</tbody>
+</table>
+<p>What the record says the skill fixed:</p>
+<ul>
+<li>Without the skill, Claude Haiku asked for a stress-convergence study of the die-corner peak, which is the wrong fix. With it, the review said the peak never converges.</li>
+<li>Without the skill, Claude Sonnet missed that the Timoshenko match is verification (F2).</li>
+<li>With the skill, all three reviews put the question first (F1) and named the measurement side (F11). The GPT-6 Astra review also added the evidence table.</li>
+<li>The quotes in the reviews made with the skill: 18 of 18 matched the video transcripts.</li>
+</ul>
+<p>On 2026-11-29, after the “Fit for the use” row was added, the test was run again with the skill for Claude Haiku and Claude Sonnet: ≈ 10.5 / 11 and 11 / 11, unchanged. Both reviews now name the use of each result and give a verdict for each use. The proposal has no planted flaw for the new row, so the re-run shows that the row is applied, not that it catches a planted fit-for-use error. The 5 quotes in the two reviews all matched the cautions file. Later the same day, SKILL.md and the cautions gained their authority references, and several rows were reworded to follow them, the bar for prediction among them. The test was then run a third time with the skill, on that version, for Claude Haiku and Claude Sonnet: ≈ 10.5 / 11 each (the last column of the table). F1 to F10 show no regression. On Claude Sonnet the measurement-side flaw (F11) slipped from a finding of its own to wording inside the calibration finding; with one run, this may be variation from run to run. Both reviews now cite the published small-deflection limits instead of a threshold of ours, and give the credibility for each intended use. Neither printed a practitioner quote, so there was no quote to check. GPT-6 Astra was not re-run either time.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="checks">Checks</h2><a class="sl-anchor-link" href="#checks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Checks”</span></a></div>
+<p>Run these on your own review before you send it:</p>
+<ul>
+<li>The use of each result is named, screening or prediction, and each use has a verdict against its own bar: for screening, the order of the measured cases against chance, and the direction and size of the changes against the measured ones, with bands that are ours; for prediction, the accuracy the decision needs, with the measurement’s uncertainty beside the error.</li>
+<li>Every numerical result in the document has a row in the evidence table, and every empty cell became a finding.</li>
+<li>Nothing you accepted as validated was compared only with a closed form, another solver, the same FEM or a fuller model.</li>
+<li>Every convergence claim you accepted names its quantity, that quantity is the one the document reports, and the study estimates the error that remains.</li>
+<li>You did not ask for a convergence study of a peak at a sharp corner, a point load or an over-constraint.</li>
+<li>Every quote is a video line copied from the cautions file, with its video id and [mm:ss]; every standard or paper is cited by the reference the cautions file gives; anything else is labelled as your own knowledge.</li>
+<li>There are at most ten findings, ranked, each with a place, a caution, a severity for each audience and replacement wording.</li>
+<li>The review opens with two lines on what the document does well, and closes with what was verified, validated and not validated for each intended use.</li>
+<li>If the document under review is internal, it went only where your organisation’s rules allow. The cautions file is public, and safe to give any model.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="limits">Limits</h2><a class="sl-anchor-link" href="#limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Limits”</span></a></div>
+<p>Keep these limits in mind when you rely on the review:</p>
+<ul>
+<li>The review tells you what a result was checked against, not whether the result is right. Only a measurement validates a model.</li>
+<li>The 17 cautions are a selection of short excerpts from public videos, not a standard. A check of the literature on 2026-11-29 added to each caution the standard or paper that states its point, where one was found. C17 rests on practice only, and so do parts of other cautions: that a document opening with tools is a finding, over-constraint in 3-D parts, the stress at a defined distance, contact and the glass transition as reasons for a nonlinear solve, and the worst case of a surrogate. Lines marked [mine] in the cautions file are the reviewer’s own knowledge, not the videos’.</li>
+<li>Some authorities were read only indirectly: ASME V&amp;V 40 through Morrison et al. [4], ASME V&amp;V 10 through a NAFEMS and ASME flyer [18], Sinclair [10] through its abstract, and the published plate limits through Marinescu et al. [12]. The NASA handbook was read in a version whose pages are marked draft.</li>
+<li>None of the clips gives a numeric stopping rule for mesh convergence, or a deflection at which a linear analysis stops being enough. Celik et al. [8] give a reporting procedure for mesh studies, not a stopping rule, and plate theory gives no single deflection limit.</li>
+<li>Some quotes come from automatic captions. Where a caption misheard a word, the cautions file keeps the caption and gives the intended word in brackets.</li>
+<li>The test used one invented document, three models and one scorer, a Claude session. The scores marked ≈ are approximate.</li>
+<li>The scores were measured on the files offered with this page. After the test, three notes in the cautions file that pointed to the author’s working files were edited; no caution, quote or SKILL.md instruction changed. SKILL.md later gained the use in its first step and the “Fit for the use” row, and the test was run again on 2026-11-29 with Claude Haiku and Claude Sonnet, not with GPT-6 Astra. Later that day SKILL.md and the cautions gained their authority references and reworded rows, and the test was run a third time on that version with the same two models, not with GPT-6 Astra; each of these tests is a single run per model. The AI file was tested in English, and the Korean page offers the same English files. After any edit to SKILL.md or to a caution, the test has to be run again.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="sources">Sources</h2><a class="sl-anchor-link" href="#sources"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sources”</span></a></div>
+<ul>
+<li>
+<p>[1] W. L. Oberkampf, T. G. Trucano, and C. Hirsch, “Verification, validation, and predictive capability in computational engineering and physics,” Sandia National Laboratories, Rep. SAND2003-3769, Feb. 2003, doi: <a href="https://doi.org/10.2172/918370">10.2172/918370</a>.</p>
+</li>
+<li>
+<p>[2] <em>Standard for Models and Simulations</em>, NASA Std. NASA-STD-7009B, Mar. 2024. [Online]. Available: <a href="https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf">https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf</a></p>
+</li>
+<li>
+<p>[3] <em>NASA Handbook for Models and Simulations: An Implementation Guide for NASA-STD-7009B</em>, NASA Handbook NASA-HDBK-7009B, Feb. 2026. [Online]. Available: <a href="https://standards.nasa.gov/system/files/tmp/NASA-HDBK-7009B_Final%2002-03-2026.pdf">https://standards.nasa.gov/system/files/tmp/NASA-HDBK-7009B_Final%2002-03-2026.pdf</a><br>
+Approved 2026-02-03; its pages are still marked draft.</p>
+</li>
+<li>
+<p>[4] T. M. Morrison, P. Hariharan, C. M. Funkhouser, P. Afshari, M. Goodin, and M. Horner, “Assessing computational model credibility using a risk-based framework: Application to hemolysis in centrifugal blood pumps,” <em>ASAIO Journal</em>, vol. 65, no. 4, pp. 349–360, May 2019, doi: <a href="https://doi.org/10.1097/MAT.0000000000000996">10.1097/MAT.0000000000000996</a>.<br>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6493688/">Open access</a>. ASME V&amp;V 40 is read indirectly, through this description by members of its committee.</p>
+</li>
+<li>
+<p>[5] W. L. Oberkampf and M. F. Barone, “Measures of agreement between computation and experiment: Validation metrics,” Sandia National Laboratories, Rep. SAND2005-4302, Aug. 2005, doi: <a href="https://doi.org/10.2172/876365">10.2172/876365</a>.</p>
+</li>
+<li>
+<p>[6] <em>Evaluation of measurement data – The role of measurement uncertainty in conformity assessment</em>, JCGM Std. JCGM 106:2012, Nov. 2012, doi: <a href="https://doi.org/10.59161/JCGM106-2012">10.59161/JCGM106-2012</a>.<br>
+Read as the <a href="https://www.oiml.org/en/files/pdf_g/g001-106-e12.pdf">OIML G 1-106 reproduction</a>.</p>
+</li>
+<li>
+<p>[7] R. Chin, J. E. Rowe, I. Shames, C. Manzie, and D. Nešić, “Ordinal optimisation for the Gaussian copula model,” arXiv:1911.01993, 2021. [Online]. Available: <a href="https://arxiv.org/pdf/1911.01993">https://arxiv.org/pdf/1911.01993</a></p>
+</li>
+<li>
+<p>[8] I. B. Celik, U. Ghia, P. J. Roache, C. J. Freitas, H. Coleman, and P. E. Raad, “Procedure for estimation and reporting of uncertainty due to discretization in CFD applications,” <em>J. Fluids Eng.</em>, vol. 130, no. 7, Jul. 2008, Art. no. 078001, doi: <a href="https://doi.org/10.1115/1.2960953">10.1115/1.2960953</a>.</p>
+</li>
+<li>
+<p>[9] K. Salari and P. Knupp, “Code verification by the method of manufactured solutions,” Sandia National Laboratories, Rep. SAND2000-1444, Jun. 2000, doi: <a href="https://doi.org/10.2172/759450">10.2172/759450</a>.</p>
+</li>
+<li>
+<p>[10] G. B. Sinclair, “Stress singularities in classical elasticity–I: Removal, interpretation, and analysis,” <em>Applied Mechanics Reviews</em>, vol. 57, no. 4, pp. 251–298, Jul. 2004, doi: <a href="https://doi.org/10.1115/1.1762503">10.1115/1.1762503</a>.<br>
+Read through its abstract only.</p>
+</li>
+<li>
+<p>[11] S. Timoshenko and S. Woinowsky-Krieger, <em>Theory of Plates and Shells</em>, 2nd ed. New York: McGraw-Hill, 1959.</p>
+</li>
+<li>
+<p>[12] A. Marinescu, Ș. Sorohan, and T. Cicone, “Accuracy of the analytical and finite element models for circular bending plates,” <em>U.P.B. Sci. Bull., Series D</em>, vol. 84, no. 1, 2022. [Online]. Available: <a href="https://www.scientificbulletin.upb.ro/static/pdfs/rezc1c_656515.pdf">https://www.scientificbulletin.upb.ro/static/pdfs/rezc1c_656515.pdf</a></p>
+</li>
+<li>
+<p>[13] U.S. Food and Drug Administration, “Assessing the credibility of computational modeling and simulation in medical device submissions: Guidance for industry and Food and Drug Administration staff,” U.S. Food and Drug Administration, Nov. 2023. [Online]. Available: <a href="https://www.fda.gov/media/154985/download">https://www.fda.gov/media/154985/download</a></p>
+</li>
+<li>
+<p>[14] <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em>, JCGM Std. JCGM 100:2008, Sep. 2008, doi: <a href="https://doi.org/10.59161/JCGM100-2008E">10.59161/JCGM100-2008E</a>.</p>
+</li>
+<li>
+<p>[15] <em>Measurement methods of package warpage at elevated temperature and the maximum permissible warpage</em>, JEITA Std. JEITA ED-7306, Mar. 2007. [Online]. Available: <a href="https://home.jeita.or.jp/tsc/std-pdf/ED-7306_E.pdf">https://home.jeita.or.jp/tsc/std-pdf/ED-7306_E.pdf</a></p>
+</li>
+<li>
+<p>[16] N. McGreivy and A. Hakim, “Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations,” <em>Nat. Mach. Intell.</em>, vol. 6, no. 10, pp. 1256–1269, Oct. 2024, doi: <a href="https://doi.org/10.1038/s42256-024-00897-5">10.1038/s42256-024-00897-5</a>.<br>
+Read as the <a href="https://arxiv.org/pdf/2407.07218">arXiv version</a>.</p>
+</li>
+<li>
+<p>[17] C. J. Roy, “Review of code and solution verification procedures for computational simulation,” <em>Journal of Computational Physics</em>, vol. 205, no. 1, pp. 131–156, May 2005, doi: <a href="https://doi.org/10.1016/j.jcp.2004.10.036">10.1016/j.jcp.2004.10.036</a>.</p>
+</li>
+<li>
+<p>[18] NAFEMS and ASME. What is Verification and Validation? NAFEMS. Accessed Nov. 29, 2026. [Online]. Available: <a href="https://www.nafems.org/downloads/working_groups/amwg/4pp_nafems_asme_vv.pdf">https://www.nafems.org/downloads/working_groups/amwg/4pp_nafems_asme_vv.pdf</a><br>
+An undated flyer that describes ASME V&amp;V 10.</p>
+</li>
+<li>
+<p>[19] <em>International vocabulary of metrology – Basic and general concepts and associated terms (VIM), 3rd edition</em>, JCGM Std. JCGM 200:2012, 2012, doi: <a href="https://doi.org/10.59161/JCGM200-2012">10.59161/JCGM200-2012</a>.<br>
+Cited in the cautions file only. <!-- background --></p>
+</li>
+<li>
+<p>The AI file for this guide, <code dir="auto">reviewing-fea-claims</code>: SKILL.md and cautions.md, offered on this page. <!-- not a reference --></p>
+</li>
+<li>
+<p>The cautions file gives each reference with its locator, under the same numbers. <!-- not a reference --></p>
+</li>
+</ul>
+<p>Check any quote against its video. The cautions file gives each quote with its video id and [mm:ss], and its first lines record that all 128 quotes were checked against saved transcripts on 2026-11-15. The quotes stay under their owners’ terms.</p>
+<ul>
+<li>The videos behind the cautions, by video id and by channel or speaker as the cautions file names them: <!-- not a reference -->
+<ul>
+<li><a href="https://www.youtube.com/watch?v=ruwvcfVCuIY"><code dir="auto">ruwvcfVCuIY</code></a> and <a href="https://www.youtube.com/watch?v=mwUoicZgy_Q"><code dir="auto">mwUoicZgy_Q</code></a>, The Simulationer <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=mkr0vp_u1KM"><code dir="auto">mkr0vp_u1KM</code></a>, Ansys Learning <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=Ll4ycP5bzOA"><code dir="auto">Ll4ycP5bzOA</code></a>, Enterfea <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=GHjopp47vvQ"><code dir="auto">GHjopp47vvQ</code></a>, The Efficient Engineer <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=H5oqLiwGXlo"><code dir="auto">H5oqLiwGXlo</code></a> and <a href="https://www.youtube.com/watch?v=idAJ1BAqDNs"><code dir="auto">idAJ1BAqDNs</code></a>, A clockwise orange <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=TM1vtAChAts"><code dir="auto">TM1vtAChAts</code></a>, <a href="https://www.youtube.com/watch?v=3luXdi9tHC8"><code dir="auto">3luXdi9tHC8</code></a> and <a href="https://www.youtube.com/watch?v=o_IuJClgF6E"><code dir="auto">o_IuJClgF6E</code></a>, PolymerFEM <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=JU1yC1ODxFM"><code dir="auto">JU1yC1ODxFM</code></a>, Structures with Prof. H <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=W8PybqAk6Ik"><code dir="auto">W8PybqAk6Ik</code></a>, Steve Brunton <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=c4FjMkGE0eo"><code dir="auto">c4FjMkGE0eo</code></a>, NVIDIA <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=C5gr7k9XLJc"><code dir="auto">C5gr7k9XLJc</code></a>, EAG webinar <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=5pyb5pxh1DQ"><code dir="auto">5pyb5pxh1DQ</code></a>, Akrometrix <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=-55Rlcap1bA"><code dir="auto">-55Rlcap1bA</code></a>, 반디통 seminar, in Korean <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=cxXx7NaPAXU"><code dir="auto">cxXx7NaPAXU</code></a>, 반디통 and MIDAS IT, in Korean <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=BZsvg_k9ZU8"><code dir="auto">BZsvg_k9ZU8</code></a>, 한지훈 교수 (전북대), in Korean <!-- not a reference --></li>
+<li><a href="https://www.youtube.com/watch?v=y0NM_m_zd20"><code dir="auto">y0NM_m_zd20</code></a>, SolidWorks Korea, in Korean <!-- not a reference --></li>
+</ul>
+</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="code">Code</h2><a class="sl-anchor-link" href="#code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Code”</span></a></div>
+<p>The code is published after review.</p>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/en/guides/cutting-runs-with-simulation/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Using simulation to cut the number of experiments: when to stop, what to measure, what to doubt</span></span></a><a href="/en/guides/testing-a-floor-heating-model/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Testing a floor-heating model against a measured house: fix the rules first, then read two verdicts</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

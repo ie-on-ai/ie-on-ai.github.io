@@ -1,0 +1,71 @@
+# IE on AI
+
+> Questions and guides for production, simulation and equipment problems, each as a web page and an AI file (SKILL.md).
+
+## Guides
+
+### Checking a warpage model: solved right, simplified right, and only then against measurement
+
+Has the solver been checked against a closed form, on the quantity it reports, in a case that could have shown a convergence failure? Are the gradients right, and what do they cost against finite differences? Is a linear solve enough at this deflection, and which supports were assumed? Was the simplified model checked against a fuller model of the same part? Only after all that, does the model agree with the measurement, under a rule fixed in advance?
+
+- https://ie-on-ai.github.io/en/guides/checking-a-warpage-model/
+- https://ie-on-ai.github.io/ko/guides/checking-a-warpage-model/
+- https://ie-on-ai.github.io/skills/en/checking-a-warpage-model/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/checking-a-warpage-model/SKILL.md
+
+### Choosing a simulation approach: which model for which question, and what it must show first
+
+What decision will the result serve, and is it used to rank options or to hold a value against a limit? Which model class can answer the question, and what must exist before it can work? What evidence does that use need, and in what order? Can simulation cut experiments here, and against what is the saving counted? When is a measurement the cheaper or the only answer?
+
+- https://ie-on-ai.github.io/en/guides/choosing-a-simulation-approach/
+- https://ie-on-ai.github.io/ko/guides/choosing-a-simulation-approach/
+- https://ie-on-ai.github.io/skills/en/choosing-a-simulation-approach/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/choosing-a-simulation-approach/SKILL.md
+- https://ie-on-ai.github.io/skills/en/choosing-a-simulation-approach/cases.md
+- https://ie-on-ai.github.io/skills/en/choosing-a-simulation-approach/cautions.md
+- https://ie-on-ai.github.io/skills/en/choosing-a-simulation-approach/classes.md
+- https://ie-on-ai.github.io/skills/en/choosing-a-simulation-approach.zip
+- https://ie-on-ai.github.io/skills/ko/choosing-a-simulation-approach/cases.md
+- https://ie-on-ai.github.io/skills/ko/choosing-a-simulation-approach/cautions.md
+- https://ie-on-ai.github.io/skills/ko/choosing-a-simulation-approach/classes.md
+- https://ie-on-ai.github.io/skills/ko/choosing-a-simulation-approach.zip
+
+### Using simulation to cut the number of experiments: when to stop, what to measure, what to doubt
+
+Which unknowns must the experiments pin down, how precisely, and can the candidate experiments separate them at all? When do I stop, and what is the count of experiments or runs compared against? What could a fit be absorbing that the model lacks, and would I notice? Before I screen designs with a model, has it ranked measured cases correctly?
+
+- https://ie-on-ai.github.io/en/guides/cutting-runs-with-simulation/
+- https://ie-on-ai.github.io/ko/guides/cutting-runs-with-simulation/
+- https://ie-on-ai.github.io/skills/en/cutting-runs-with-simulation/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/cutting-runs-with-simulation/SKILL.md
+
+### Reviewing a simulation claim before you trust it
+
+What was this simulation result checked against, its own equations or a measurement? Has the number I am asked to use stopped changing as the mesh was refined, and can it stop at all? Which assumptions does the result rest on, and are they written beside it? When an AI surrogate reports its accuracy, accurate against what, and on which cases?
+
+- https://ie-on-ai.github.io/en/guides/reviewing-fea-claims/
+- https://ie-on-ai.github.io/ko/guides/reviewing-fea-claims/
+- https://ie-on-ai.github.io/skills/en/reviewing-fea-claims/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/reviewing-fea-claims/SKILL.md
+- https://ie-on-ai.github.io/skills/en/reviewing-fea-claims/cautions.md
+- https://ie-on-ai.github.io/skills/en/reviewing-fea-claims.zip
+- https://ie-on-ai.github.io/skills/ko/reviewing-fea-claims/cautions.md
+- https://ie-on-ai.github.io/skills/ko/reviewing-fea-claims.zip
+
+### Testing a floor-heating model against a measured house: fix the rules first, then read two verdicts
+
+Were the periods, items, bands and assumed-input ranges fixed before any measured outcome was read, and what had been seen? Which use is being judged, prediction or screening, and what does each verdict say? Does each item hold at every plausible setting of the assumed inputs, or only at the primary one? What does the model add over a naive baseline that uses the same measured inputs? Does a total that agrees hide errors that cancel, and which part of the model is weakest?
+
+- https://ie-on-ai.github.io/en/guides/testing-a-floor-heating-model/
+- https://ie-on-ai.github.io/ko/guides/testing-a-floor-heating-model/
+- https://ie-on-ai.github.io/skills/en/testing-a-floor-heating-model/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/testing-a-floor-heating-model/SKILL.md
+
+### Which OR problem is your production problem?
+
+In this production problem, what is decided, what limits that decision, and what is maximised or minimised? Is this problem a product mix under limited capacity, that is, a shape an LP can solve? How much more profit does one more hour on the bottleneck machine group bring, and over what range does that value hold? What checked the solver's answer, other than the optimal status the solver reports?
+
+- https://ie-on-ai.github.io/en/guides/which-or-problem/
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/
+- https://ie-on-ai.github.io/skills/en/which-or-problem/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/which-or-problem/SKILL.md
