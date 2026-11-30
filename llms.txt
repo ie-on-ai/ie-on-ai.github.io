@@ -69,3 +69,69 @@ In this production problem, what is decided, what limits that decision, and what
 - https://ie-on-ai.github.io/ko/guides/which-or-problem/
 - https://ie-on-ai.github.io/skills/en/which-or-problem/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/which-or-problem/SKILL.md
+- https://ie-on-ai.github.io/skills/en/which-or-problem/references/dp.md
+- https://ie-on-ai.github.io/skills/en/which-or-problem/references/forecasting.md
+- https://ie-on-ai.github.io/skills/en/which-or-problem/references/graph.md
+- https://ie-on-ai.github.io/skills/en/which-or-problem/references/lp-mip.md
+- https://ie-on-ai.github.io/skills/en/which-or-problem/references/queueing-simulation.md
+- https://ie-on-ai.github.io/skills/en/which-or-problem/references/stochastic.md
+- https://ie-on-ai.github.io/skills/en/which-or-problem.zip
+- https://ie-on-ai.github.io/skills/ko/which-or-problem/references/dp.md
+- https://ie-on-ai.github.io/skills/ko/which-or-problem/references/forecasting.md
+- https://ie-on-ai.github.io/skills/ko/which-or-problem/references/graph.md
+- https://ie-on-ai.github.io/skills/ko/which-or-problem/references/lp-mip.md
+- https://ie-on-ai.github.io/skills/ko/which-or-problem/references/queueing-simulation.md
+- https://ie-on-ai.github.io/skills/ko/which-or-problem/references/stochastic.md
+- https://ie-on-ai.github.io/skills/ko/which-or-problem.zip
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-00/ (Card 0: P vs NP, problems with and without a known fast algorithm)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-01/ (Card 1: product mix and shadow prices)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-02/ (Card 2: blending and spec constraints)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-03/ (Card 3: lot sizing with setups)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-04/ (Card 4: job-shop scheduling)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-05/ (Card 5: graph representation + BFS/DFS)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-06/ (Card 6: connected components / union-find)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-07/ (Card 7: topological sort (DAG))
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-08/ (Card 8: Dijkstra shortest path)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-09/ (Card 9: strongly connected components)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-10/ (Card 10: minimum spanning tree)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-11/ (Card 11: max-flow / min-cut)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-12/ (Card 12: bipartite matching)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-13/ (Card 13: graph coloring)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-14/ (Card 14: assignment, transport and shortest path)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-15/ (Card 15: material-handling routing)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-16/ (Card 16: shortest paths as DP (Bellman-Ford))
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-17/ (Card 17: inventory and safety stock)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-18/ (Card 18: WIP, cycle time and dispatching)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-19/ (Card 19: buffer sizing with simulation and optimisation)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-20/ (Card 20: demand and volume forecasting)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-21/ (Card 21: maintenance and renewal)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-22/ (Card 22: shadow-price ranges)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-23/ (Card 23: pooling through a shared tank)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-24/ (Card 24: dispatching rules across a whole wafer fab)
+- https://ie-on-ai.github.io/en/guides/which-or-problem/card-25/ (Card 25: plating maintenance timing and queue time)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-00/ (카드 0: P vs NP, 빠른 알고리즘이 알려진 문제와 알려지지 않은 문제)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-01/ (카드 1: 제품 믹스와 shadow price)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-02/ (카드 2: 배합과 사양 제약)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-03/ (카드 3: 셋업이 있는 로트 사이징)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-04/ (카드 4: job-shop 스케줄링)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-05/ (카드 5: 그래프 표현과 BFS/DFS)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-06/ (카드 6: 연결 요소 / union-find)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-07/ (카드 7: 위상 정렬(DAG))
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-08/ (카드 8: Dijkstra 최단 경로)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-09/ (카드 9: 강한 연결 요소)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-10/ (카드 10: 최소 신장 트리)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-11/ (카드 11: 최대 흐름 / 최소 절단)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-12/ (카드 12: 이분 매칭)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-13/ (카드 13: 그래프 색칠)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-14/ (카드 14: 배정, 수송, 최단 경로)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-15/ (카드 15: 자재 운반 경로)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-16/ (카드 16: 동적계획법으로 푸는 최단 경로(Bellman-Ford))
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-17/ (카드 17: 재고와 안전재고)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-18/ (카드 18: WIP, cycle time, 작업 배정 규칙(dispatching))
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-19/ (카드 19: 시뮬레이션과 최적화로 고르는 버퍼 크기)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-20/ (카드 20: 수요와 물량 예측)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-21/ (카드 21: 설비 유지보수와 교체)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-22/ (카드 22: shadow price가 유효한 범위)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-23/ (카드 23: 공용 탱크 배합(pooling))
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-24/ (카드 24: 웨이퍼 팹 전체의 작업 배정 규칙(dispatching) 비교)
+- https://ie-on-ai.github.io/ko/guides/which-or-problem/card-25/ (카드 25: 도금 설비 정비 시점과 큐타임)

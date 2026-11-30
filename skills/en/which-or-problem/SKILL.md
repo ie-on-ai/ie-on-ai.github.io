@@ -1,123 +1,80 @@
 ---
 name: which-or-problem
-description: "Use when a production planning problem (what to make, how much, with limited capacity) has to be matched to an OR model before it is solved: writing the decision, the constraints and the objective in plant terms, checking whether it is a product mix under limited capacity (an LP) and saying so when it is not, solving the LP and reading the plan and the shadow prices, checking the answer by re-solving, by the dual LP and with a second solver, and reporting each shadow price with its valid range."
-license: CC-BY-4.0
+description: 'Use when a production problem (what to make, which job on which machine, which route, how much stock) has to be matched to an OR model before it is solved: writing the decision, constraints and objective in plant terms, naming the algorithm type (LP/MIP, graph, DP, queueing and simulation, forecasting, stochastic), saying so when no card fits, starting from a card''s public example, checking the answer a second way, and reporting it with its evidence labels and limits.'
 ---
 
 # Which OR problem is your production problem?
 
-## Questions to ask
+## Overview
+A shop-floor decision problem becomes a provable, reproducible answer in six steps: state it, classify it, pick the card, start from the card's public example, check the answer the way the card does, and report it with its evidence and limits. Each card is a runnable example with a README (model and result), a VERIFY.md (the independent check) and a `model.py`. All numbers in the cards are synthetic or textbook-style; they are not plant data. Do not give a number or claim that the card, its example folder or its summary does not state.
 
-Ask these of the production problem, and of the person who hands it to you, before you choose a model or a solver. On the floor it often comes in this form: there are more orders than the line has hours for, so which products should those hours be assigned to, and how much more profit would one more machine-hour bring?
+## The procedure
+1. **State the problem in the shop's words.** Write down the decision (what is chosen), the constraints (what limits it: hours, specs, due dates, loads) and the objective (what is maximised or minimised). Use the shop's units. If the objective or a constraint is missing, ask. Do not guess a value; mark it as a placeholder.
+2. **Classify the problem.** Name its shape (what is decided), its algorithm type (LP/MIP, graph, DP, queueing/simulation, forecasting, stochastic) and which side of the P/NP line it sits on, using card 0 ([card page](https://ie-on-ai.github.io/en/guides/which-or-problem/card-00/), [example](https://github.com/ie-on-ai/or-cards/tree/main/examples/00-p-vs-np)):
+   - Sending a carrier to one tool is a shortest-path problem, in P. A fast exact algorithm (Dijkstra) solves it; card 0 times it from 50 to 400 nodes in milliseconds. Use the exact algorithm.
+   - Visiting every tool once and returning (the travelling salesman problem) is NP-hard. Brute force over all tours grows as (n-1)!, and no fast exact algorithm is known. Use a solver or a heuristic and check it against an exact method on a small instance (card 15 does this for routing).
+   - Exact graph colouring is also NP-hard (card 13); a greedy colouring is fast but not always minimal.
+   - Wall times depend on the machine. The claim is the growth class. P vs NP is open.
+3. **Pick the card.** Match the shape to one row. Open the card page for the question it answers and the example folder for the files. If no row fits, say so and do not force a fit. Card 26 (buffer sizing on a back-end line, after card 19) is being rebuilt and has no page or example yet; name it as being rebuilt, with no link.
 
-1. **What is decided?** How many of each product to make in one period, or which job runs on which machine and when? Write down the unit and the period of the decision as well.
-2. **What limits that decision?** Write down everything that is limited, such as the available hours of each machine group, material limits and demand caps. Check also how much of each resource is available, and how much of it one unit of each product uses.
-3. **What is maximised or minimised?** Check whether it is profit or cost, and how much it is per unit of each product.
-4. **Is it proportional to quantity?** If you double a quantity, do its hours and its profit double too? Are there setups, minimum lots, or decisions that choose whether to do something at all?
-5. **Where is the bottleneck, and what is one unit of that resource worth?** Knowing how much profit one more hour on the bottleneck machine group brings lets you put a number on the value of overtime or outsourcing.
-6. **Over what range does that value hold?** A value that holds for one more hour is not guaranteed to hold for ten more hours.
-7. **What checked the answer?** Apart from the solver reporting an optimum, is there an independent check, such as re-solving, the dual problem or a second solver?
+| Problem shape | Card | Example folder | Card page |
+|---|---|---|---|
+| Fast exact vs hard: route to one tool vs visit all | 0. P vs NP: tractable vs hard | [00-p-vs-np](https://github.com/ie-on-ai/or-cards/tree/main/examples/00-p-vs-np) | [card 0](https://ie-on-ai.github.io/en/guides/which-or-problem/card-00/) |
+| Which products to make under shared capacity; value of an extra hour | 1. Product mix under capacity | [01-product-mix](https://github.com/ie-on-ai/or-cards/tree/main/examples/01-product-mix) | [card 1](https://ie-on-ai.github.io/en/guides/which-or-problem/card-01/) |
+| Cheapest recipe meeting content and impurity specs | 2. Blending / recipe ratios | [02-blending](https://github.com/ie-on-ai/or-cards/tree/main/examples/02-blending) | [card 2](https://ie-on-ai.github.io/en/guides/which-or-problem/card-02/) |
+| Big lots vs small lots: setups against inventory | 3. Lot sizing with setups | [03-lot-sizing](https://github.com/ie-on-ai/or-cards/tree/main/examples/03-lot-sizing) | [card 3](https://ie-on-ai.github.io/en/guides/which-or-problem/card-03/) |
+| Orders on machines with due dates and a maintenance window | 4. Job-shop / flow-shop scheduling | [04-job-shop](https://github.com/ie-on-ai/or-cards/tree/main/examples/04-job-shop) | [card 4](https://ie-on-ai.github.io/en/guides/which-or-problem/card-04/) |
+| Fewest hops on a wafer map; walk a region | 5. Graph representation + BFS/DFS | [05-bfs-dfs-wafer](https://github.com/ie-on-ai/or-cards/tree/main/examples/05-bfs-dfs-wafer) | [card 5](https://ie-on-ai.github.io/en/guides/which-or-problem/card-05/) |
+| Defect clusters: scratch vs random particles | 6. Connected components / union-find | [06-components-defect-cluster](https://github.com/ie-on-ai/or-cards/tree/main/examples/06-components-defect-cluster) | [card 6](https://ie-on-ai.github.io/en/guides/which-or-problem/card-06/) |
+| Process-step order; circular dependency | 7. Topological sort (DAG) | [07-toposort-process-flow](https://github.com/ie-on-ai/or-cards/tree/main/examples/07-toposort-process-flow) | [card 7](https://ie-on-ai.github.io/en/guides/which-or-problem/card-07/) |
+| Fastest carrier route between tools | 8. Dijkstra shortest path | [08-dijkstra-oht](https://github.com/ie-on-ai/or-cards/tree/main/examples/08-dijkstra-oht) | [card 8](https://ie-on-ai.github.io/en/guides/which-or-problem/card-08/) |
+| Re-entrant flow loops | 9. Strongly connected components | [09-scc-reentrant](https://github.com/ie-on-ai/or-cards/tree/main/examples/09-scc-reentrant) | [card 9](https://ie-on-ai.github.io/en/guides/which-or-problem/card-09/) |
+| Least cable to link all tools | 10. Minimum spanning tree | [10-mst-facility](https://github.com/ie-on-ai/or-cards/tree/main/examples/10-mst-facility) | [card 10](https://ie-on-ai.github.io/en/guides/which-or-problem/card-10/) |
+| Throughput ceiling and bottleneck link | 11. Max-flow / min-cut | [11-maxflow-line-capacity](https://github.com/ie-on-ai/or-cards/tree/main/examples/11-maxflow-line-capacity) | [card 11](https://ie-on-ai.github.io/en/guides/which-or-problem/card-11/) |
+| Most jobs placed on allowed machines | 12. Bipartite matching | [12-matching-assignment](https://github.com/ie-on-ai/or-cards/tree/main/examples/12-matching-assignment) | [card 12](https://ie-on-ai.github.io/en/guides/which-or-problem/card-12/) |
+| Conflicting tests into the fewest time slots | 13. Graph coloring | [13-coloring-test-schedule](https://github.com/ie-on-ai/or-cards/tree/main/examples/13-coloring-test-schedule) | [card 13](https://ie-on-ai.github.io/en/guides/which-or-problem/card-13/) |
+| Assignment, transport and routes as min-cost flow | 14. Network-flow and assignment modelling | [14-network-flow-model](https://github.com/ie-on-ai/or-cards/tree/main/examples/14-network-flow-model) | [card 14](https://ie-on-ai.github.io/en/guides/which-or-problem/card-14/) |
+| Delivery rounds with a carrier load limit | 15. Material-handling routing (VRP) | [15-material-routing](https://github.com/ie-on-ai/or-cards/tree/main/examples/15-material-routing) | [card 15](https://ie-on-ai.github.io/en/guides/which-or-problem/card-15/) |
+| Least-cost route with a credit (negative cost) | 16. Shortest paths as DP (Bellman-Ford) | [16-dp-shortest-paths](https://github.com/ie-on-ai/or-cards/tree/main/examples/16-dp-shortest-paths) | [card 16](https://ie-on-ai.github.io/en/guides/which-or-problem/card-16/) |
+| How much to make or order under uncertain demand | 17. Inventory and safety stock | [17-inventory](https://github.com/ie-on-ai/or-cards/tree/main/examples/17-inventory) | [card 17](https://ie-on-ai.github.io/en/guides/which-or-problem/card-17/) |
+| WIP and cycle time at a tool; dispatching order | 18. WIP, cycle time and dispatching | [18-wip-dispatching](https://github.com/ie-on-ai/or-cards/tree/main/examples/18-wip-dispatching) | [card 18](https://ie-on-ai.github.io/en/guides/which-or-problem/card-18/) |
+| Smallest buffer that meets a throughput target | 19. Simulation + optimization | [19-sim-opt-buffer](https://github.com/ie-on-ai/or-cards/tree/main/examples/19-sim-opt-buffer) | [card 19](https://ie-on-ai.github.io/en/guides/which-or-problem/card-19/) |
+| Volume forecast; beat the naive baseline | 20. Demand / volume forecasting | [20-forecasting](https://github.com/ie-on-ai/or-cards/tree/main/examples/20-forecasting) | [card 20](https://ie-on-ai.github.io/en/guides/which-or-problem/card-20/) |
+| Tool renewal / PM timing under failure risk | 21. Maintenance and renewal | [21-maintenance-renewal](https://github.com/ie-on-ai/or-cards/tree/main/examples/21-maintenance-renewal) | [card 21](https://ie-on-ai.github.io/en/guides/which-or-problem/card-21/) |
+| How far a shadow price holds (follows 1) | 22. Shadow-price validity ranges (HiGHS ranging) | [22-shadow-price-ranges](https://github.com/ie-on-ai/or-cards/tree/main/examples/22-shadow-price-ranges) | [card 22](https://ie-on-ai.github.io/en/guides/which-or-problem/card-22/) |
+| Shared tank with a mix-dependent level, non-convex (follows 2) | 23. Pooling (Haverly, SCIP) | [23-pooling](https://github.com/ie-on-ai/or-cards/tree/main/examples/23-pooling) | [card 23](https://ie-on-ai.github.io/en/guides/which-or-problem/card-23/) |
+| Dispatching rules in a large re-entrant fab (follows 18) | 24. Wafer-fab dispatching at scale (SMT2020, PySCFabSim) | [24-fab-dispatching](https://github.com/ie-on-ai/or-cards/tree/main/examples/24-fab-dispatching) | [card 24](https://ie-on-ai.github.io/en/guides/which-or-problem/card-24/) |
+| PM timing with a q-time zone, as an MDP (follows 21) | 25. Plating-tool PM timing with the descum q-time | [25-plating-maintenance-qtime](https://github.com/ie-on-ai/or-cards/tree/main/examples/25-plating-maintenance-qtime) | [card 25](https://ie-on-ai.github.io/en/guides/which-or-problem/card-25/) |
 
-## Guide
+4. **Start from the card's example.** Clone or download its folder and run `bash run.sh`. It builds a throwaway environment from the folder's `requirements.txt` (needs `uv`) and prints what `output.txt` holds. Compare the output with the README's Result. Then adapt `model.py` to your data and keep the pinned requirements: the versions are part of what was checked. Some examples download public files at run time (cards 23 and 24); their READMEs say so.
+5. **Check the answer the way the card's VERIFY.md does.** A solver's "optimal" status is not a check. Use the pattern for the card's type, and load the reference file for the details, the equations and the card's own numbers:
+   - LP/MIP: re-solve with a changed right-hand side, solve the dual, run a second solver on the exported model, solve a tiny case by hand or brute force, and give each shadow price with its valid range. See `references/lp-mip.md`.
+   - Graph: a second library, a hand implementation, and a brute force on the small instance. See `references/graph.md`.
+   - DP: a hand-filled table or a closed form, a brute force on the grid, a simulation of the policy. See `references/dp.md`.
+   - Queueing and simulation: several seeds, 95 % confidence intervals, and a closed form, Little's law or an exact solution. A rule that differs from another counts only when the paired difference is larger than its interval. See `references/queueing-simulation.md`.
+   - Forecasting: beat the naive baseline (same month last year), with the error measure and verdict rule fixed before the run. See `references/forecasting.md`.
+   - MDP and renewal: closed form or hand check plus simulation with intervals; for an MDP, value-iteration bounds, policy iteration and an LP. See `references/stochastic.md`.
 
-Before you turn a production problem into an OR (operations research) model, settle what shape it is. The shape of an OR problem is set by three things: what is decided (the decision variables), what limits that decision (the constraints), and what is maximised or minimised (the objective). Written in plant terms, these three show which model fits.
+   Agreement with a second method is evidence, not a guarantee. A simulation that reuses the model's own assumptions checks the arithmetic, not the assumptions.
+6. **Report the answer with evidence and limits.** Give the answer in the shop's words, then:
+   - the check you ran and its result, with the numbers;
+   - the evidence label of each source claim, used as the cards use them:
+     - **reported**: a paper's or vendor's results about its own method (the authors' own results);
+     - **independent**: only where a source evaluates someone else's method or tool;
+     - **official**: an organisation's own announcement;
+     - **reproduction**: only a re-run of someone's result. Running the card's own example or check is a reproduction of the card's result;
+   - the card's limits, from its reference entry, and what you did not test;
+   - the assumptions you made where the shop gave no value.
 
-The one shape this guide covers so far is the product mix under limited capacity, which is solved as an LP (linear programming). Other shapes exist, and the cards that work through them (learning material that holds a small example and its checks) are added later. Until then, if a problem is not a product mix, this guide only tells you that it is not.
+   Say plainly when the answer is a simulation estimate, a heuristic result or a local optimum. A result with no check beside it is a proof of concept, not an answer.
 
-Work through these steps in order, and write each answer down before you start the next.
+## When to stop and ask
+- The shop has not said what is decided, what limits it or what is optimised. Step 1 comes first.
+- No card's shape fits. Say which parts match which card and which do not; do not stretch a card to cover them.
+- A value in the model is a guess (a rate, a cost, a probability). The cards say the same of their own numbers: assumed, not from a plant. Ask for the real value or report the result as conditional on the guess.
+- The problem is NP-hard at the shop's size and no exact check is possible. Report the result as a heuristic's, with the check you could run on a smaller instance.
 
-### Step 1: write the decision, the constraints and the objective in plant terms
-
-Write one sentence for each of the three.
-
-- **Decision:** what is decided, in what unit, over what period.
-- **Constraints:** which resources are limited, how much of each is available, and how much of it one unit of each product uses.
-- **Objective:** what is maximised or minimised, and how much profit or cost one unit of each product carries.
-
-Agree on these three sentences with the person who handed you the problem before you collect any numbers.
-
-### Step 2: check whether it is a product mix, and look for signs of another shape
-
-If all five items below hold, the problem is a product mix under limited capacity.
-
-| Item | For a product mix |
-|---|---|
-| Decision | The quantity of each product made in one period. Order and timing are not decided |
-| Constraints | Limited resources such as the available hours of each machine group, material limits and demand caps. The use of each resource is linear in the quantities |
-| Objective | Maximise profit. The profit per unit of each product stays the same whatever the quantity |
-| Proportionality | Doubling a quantity doubles its hours and its profit. There are no setups |
-| Divisibility | Fractional quantities are acceptable, or quantities are large enough that rounding barely changes the plan |
-
-If, on the other hand, any of the following is present, the problem is not the shape this guide covers. Do not force that part into an LP; write down which sign you found.
-
-- A setup comes with every change of product, there is a minimum lot, or a decision chooses whether to do something at all.
-- Which job runs on which machine and when, that is, order and timing, has to be decided. A product mix model is a plan, not a schedule.
-- The hours or the profit per unit of a product change as the quantity grows, that is, they are not proportional to quantity.
-- Quantities must be whole numbers or batches, and are small enough that rounding changes the plan.
-
-### Step 3: write the model
-
-Write the decision variables, the objective and the constraints as linear expressions. With `x_j` the quantity of product j, `p_j` the profit per unit of product j, `h_ij` the amount of resource i that one unit of product j uses, and `c_i` the amount of resource i available, the model is:
-
-```text
-maximise     Σ_j p_j · x_j
-subject to   Σ_j h_ij · x_j ≤ c_i    (for each resource i)
-             x_j ≥ 0                 (for each product j)
-```
-
-Put the input data in one table. The rows are the resources and the columns the products; each cell holds the use per unit of product, and the last column holds the amount available, each with its unit. A name for each constraint makes the values for each constraint easy to find in the solver's output.
-
-### Step 4: choose a solver, solve, and read three things
-
-Choose the solver by its licence, how easily it installs and how readable its code is, not by a speed ranking. Published solver benchmarks compare how fast large, hard problems are solved; they do not tell you which solver is better for a small model with a few dozen variables. Pin the versions of the solver and the packages you used, and record them. When a version changes, the interface or the answer can change.
-
-Read three things from the solver's output.
-
-- The optimal plan (the quantity of each product) and the objective value.
-- The constraints whose available amount is used up, that is, the active constraints. They show where the bottleneck is.
-- The shadow price of each constraint: how much the optimal objective value rises when the right-hand side of that constraint goes up by one unit. It is how much profit one more hour on a bottleneck machine group brings. The shadow price of a constraint with spare capacity is 0.
-
-Solvers differ in the sign convention of shadow prices. A solver that only minimises is given the negated objective, and its shadow prices then come back with the opposite sign. Check the sign before you read them.
-
-### Step 5: check the answer independently
-
-Do not stop at the solver reporting an optimum. Run the checks below, and compare not only the objective value but every variable and every shadow price, within a tolerance fixed in advance. Floating-point error means you look at whether values agree within the tolerance, not at whether they are exactly equal.
-
-- **Feasibility:** check that the plan keeps every constraint and that every quantity is 0 or more.
-- **One-unit increase:** raise the amount available of one resource by one unit, solve again, and see whether the rise in the objective value equals that resource's shadow price. Do this for each resource.
-- **Dual LP:** solve the dual problem on its own, and see whether its variables equal the shadow prices and whether its objective value equals that of the original problem (strong duality).
-- **A second solver:** export the model to a standard file such as `.mps`, solve it with another solver, and compare.
-- **By hand:** when the plan is a vertex, keep the products whose quantity is 0 at 0. When the number of products with a positive quantity equals the number of active constraints, write the active constraints as equalities and solve them; the solution must equal the plan.
-
-Write down too whether the plan is degenerate. The test below and the hand-solve condition above are standard LP results, and they hold when the plan is a vertex. The simplex method gives a vertex, but an interior-point method may not without a crossover step. Count every limit as a constraint, demand caps included. If the number of products with a positive quantity plus the number of constraints with spare capacity is smaller than the number of constraints, the plan is degenerate [1], and then the shadow prices may not be uniquely determined.
-
-If two solvers disagree, check this before calling either wrong. A degenerate plan can have more than one set of shadow prices, and a product left at 0 that could enter without changing the profit means more than one optimal plan. Then compare the objective values, check that each plan keeps every constraint, and check that each set of shadow prices is feasible for the dual LP with the same objective value. A one-unit re-solve that differs from the shadow price means the range ends within that unit.
-
-### Step 6: report each shadow price with its range
-
-A shadow price holds only while the right-hand side of its constraint stays within a certain range. MIT's lecture slides [2] put it this way: "The Shadow Price of the i-th constraint is ONLY valid within the RHS range of the i-th constraint." A one-unit check shows only that the value holds for that one unit; it does not tell you how far the range reaches. When you weigh a larger change, such as several hours of overtime or another machine, find the range with the solver's ranging, or solve again with the changed amount available. In the report, say whether the range was found, and give it if it was.
-
-## Checks
-
-Run these on your own write-up before you solve the model and before you report the answer:
-
-- It writes the decision, the constraints and the objective in one plant-terms sentence each, and states the unit and the period of the decision.
-- Every limited resource has its use per unit of each product and its amount available, with units.
-- The proportionality and divisibility assumptions have been checked: there are no setups, minimum lots, decisions that choose whether to do something at all, parts that decide order and timing, or whole-number quantities small enough that rounding would change the plan, or, where there are, it says that this is not the shape.
-- The plan keeps every constraint, and every quantity is 0 or more.
-- Every shadow price has been checked by re-solving with a one-unit increase, and the objective value, every variable and every shadow price have been compared with the dual LP or a second solver, within a tolerance fixed in advance. Where they differ, it checks whether the plan is degenerate or has more than one optimum, and compares the objective values, whether each plan is feasible, and whether each set of shadow prices is feasible for the dual LP.
-- The solver's sign convention has been checked, and whether the plan is a vertex and whether it is degenerate are written down.
-- Each reported shadow price says whether its valid range was found, and gives the range if it was.
-- The versions of the solver and packages used are pinned and recorded.
-
-## Limits
-
-Keep these limits in mind when you rely on this guide:
-
-- The one shape this guide covers so far is the product mix under limited capacity. For any other shape, it only tells you that the problem is not this shape.
-- The division into shapes is this guide's working frame, not a standard classification.
-- An LP assumes that hours and profit are proportional to quantity, and does not cover setups. A product mix model is a plan, not a schedule.
-- An LP can return fractional quantities, and rounding them can break a constraint or lose the optimum.
-- A shadow price holds only while the right-hand side of its constraint stays within a certain range. A change beyond the range has to be solved again.
-- A model's answer is only as right as its input data. This guide does not tell you whether the hours and the profit per product are right.
-- A worked example on one small problem shows the method, not a result that carries over to another line.
+## Rules
+- Do not claim more than the card, its README, VERIFY.md and summary state. Copy equations and numbers exactly; keep the hedges ("evidence, not a guarantee", "not tested", "estimate").
+- The cards use synthetic numbers. Do not present them as plant data or name a company as their user.
+- Links in your answer go to the public addresses in this file and the reference files only.
