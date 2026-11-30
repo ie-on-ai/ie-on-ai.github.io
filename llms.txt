@@ -4,7 +4,7 @@
 
 ## Guides
 
-### Checking a warpage model: solved right, simplified right, and only then against measurement
+### Checking a warpage simulation in advanced packaging: fan-out wafer and panel models, before they meet measurement
 
 Has the solver been checked against a closed form, on the quantity it reports, in a case that could have shown a convergence failure? Are the gradients right, and what do they cost against finite differences? Is a linear solve enough at this deflection, and which supports were assumed? Was the simplified model checked against a fuller model of the same part? Only after all that, does the model agree with the measurement, under a rule fixed in advance?
 
@@ -30,7 +30,7 @@ What decision will the result serve, and is it used to rank options or to hold a
 - https://ie-on-ai.github.io/skills/ko/choosing-a-simulation-approach/classes.md
 - https://ie-on-ai.github.io/skills/ko/choosing-a-simulation-approach.zip
 
-### Using simulation to cut the number of experiments: when to stop, what to measure, what to doubt
+### Fewer warpage experiments in advanced packaging: what simulation and surrogate models can save, and what to doubt
 
 Which unknowns must the experiments pin down, how precisely, and can the candidate experiments separate them at all? When do I stop, and what is the count of experiments or runs compared against? What could a fit be absorbing that the model lacks, and would I notice? Before I screen designs with a model, has it ranked measured cases correctly?
 
@@ -57,6 +57,15 @@ Which way do I write, LaTeX, Markdown or Org, and what must be installed first? 
 - https://ie-on-ai.github.io/skills/en/hanji-latex/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/hanji-latex/SKILL.md
 
+### Floor-heating pipe spacing for a Korean standard floor (ondol): ranking with a model, and what it does not show
+
+What will the result decide, and is that a ranking of options or a value held against a limit? Where does each layer and material value come from, and which values were assumed? Are the margins between the options far larger than the numerical error? Does the order hold at every setting of the uncertain inputs, varied one at a time and together? Does a 3-D model with the pipe's real path keep the order, and what does it show that a 2-D section cannot? What does a ranking made with a model alone not show?
+
+- https://ie-on-ai.github.io/en/guides/ranking-pipe-spacings/
+- https://ie-on-ai.github.io/ko/guides/ranking-pipe-spacings/
+- https://ie-on-ai.github.io/skills/en/ranking-pipe-spacings/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/ranking-pipe-spacings/SKILL.md
+
 ### Reviewing a simulation claim before you trust it
 
 What was this simulation result checked against, its own equations or a measurement? Has the number I am asked to use stopped changing as the mesh was refined, and can it stop at all? Which assumptions does the result rest on, and are they written beside it? When an AI surrogate reports its accuracy, accurate against what, and on which cases?
@@ -70,7 +79,7 @@ What was this simulation result checked against, its own equations or a measurem
 - https://ie-on-ai.github.io/skills/ko/reviewing-fea-claims/cautions.md
 - https://ie-on-ai.github.io/skills/ko/reviewing-fea-claims.zip
 
-### Testing a floor-heating model against a measured house: fix the rules first, then read two verdicts
+### Testing a house floor-heating simulation against measured data: fixing the comparison rules first
 
 Were the periods, items, bands and assumed-input ranges fixed before any measured outcome was read, and what had been seen? Which use is being judged, prediction or screening, and what does each verdict say? Does each item hold at every plausible setting of the assumed inputs, or only at the primary one? What does the model add over a naive baseline that uses the same measured inputs? Does a total that agrees hide errors that cancel, and which part of the model is weakest?
 
