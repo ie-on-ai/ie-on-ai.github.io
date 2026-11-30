@@ -4,7 +4,7 @@ description: "Use when planning, reviewing or reporting a calibration or a desig
 license: CC-BY-4.0
 ---
 
-# Fewer warpage experiments in advanced packaging: what simulation and surrogate models can save, and what to doubt
+# Fewer warpage experiments in advanced packaging: what simulation can save, and what to doubt
 
 ## Questions to ask
 

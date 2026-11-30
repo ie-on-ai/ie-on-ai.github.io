@@ -4,7 +4,7 @@ description: "Use when planning, reviewing or reporting a calibration or a desig
 license: CC-BY-4.0
 ---
 
-# 첨단 패키징의 휨 실험 수 줄이기: 시뮬레이션과 대리 모델로 줄일 수 있는 것과 의심할 것
+# 첨단 패키징의 warpage 실험 수 줄이기: 시뮬레이션으로 줄일 수 있는 것과 의심할 것
 
 ## 확인할 질문
 
