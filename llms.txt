@@ -13,7 +13,7 @@ Has the solver been checked against a closed form, on the quantity it reports, i
 - https://ie-on-ai.github.io/skills/en/checking-a-warpage-model/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/checking-a-warpage-model/SKILL.md
 
-### Choosing a simulation approach: which model for which question, and what it must show first
+### Choosing a simulation approach for a manufacturing or design question: FEM, reduced or surrogate model, and what it must show first
 
 What decision will the result serve, and is it used to rank options or to hold a value against a limit? Which model class can answer the question, and what must exist before it can work? What evidence does that use need, and in what order? Can simulation cut experiments here, and against what is the saving counted? When is a measurement the cheaper or the only answer?
 
@@ -66,7 +66,7 @@ What will the result decide, and is that a ranking of options or a value held ag
 - https://ie-on-ai.github.io/skills/en/ranking-pipe-spacings/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/ranking-pipe-spacings/SKILL.md
 
-### Reviewing a simulation claim before you trust it
+### Before you trust a finite element (FEA) or surrogate result: reviewing warpage and stress simulation reports
 
 What was this simulation result checked against, its own equations or a measurement? Has the number I am asked to use stopped changing as the mesh was refined, and can it stop at all? Which assumptions does the result rest on, and are they written beside it? When an AI surrogate reports its accuracy, accurate against what, and on which cases?
 
