@@ -39,6 +39,15 @@ Which unknowns must the experiments pin down, how precisely, and can the candida
 - https://ie-on-ai.github.io/skills/en/cutting-runs-with-simulation/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/cutting-runs-with-simulation/SKILL.md
 
+### Setting up the Hanji colorscheme across your tools
+
+Which file do I install for each of my tools, and how do I switch between light and dark? Does the text stay readable on warm paper and on espresso, and what exactly was checked? How do I change one colour and regenerate every theme without breaking the others? What does a passing check not tell me?
+
+- https://ie-on-ai.github.io/en/guides/hanji-colorscheme/
+- https://ie-on-ai.github.io/ko/guides/hanji-colorscheme/
+- https://ie-on-ai.github.io/skills/en/hanji-colorscheme/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/hanji-colorscheme/SKILL.md
+
 ### Reviewing a simulation claim before you trust it
 
 What was this simulation result checked against, its own equations or a measurement? Has the number I am asked to use stopped changing as the mesh was refined, and can it stop at all? Which assumptions does the result rest on, and are they written beside it? When an AI surrogate reports its accuracy, accurate against what, and on which cases?
