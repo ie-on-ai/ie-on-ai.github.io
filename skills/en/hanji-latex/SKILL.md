@@ -1,6 +1,6 @@
 ---
 name: hanji-latex
-description: "Use when writing up an analysis of an AI agent's context (system prompts, instruction files, skills, memory, tool results, transcripts) as a PDF report or slide deck with the Hanji LaTeX article class and Beamer theme (latex-hanji): installing the class, theme and fonts, building from LaTeX, Markdown or Org with hanji-export, choosing the blocks for prompt excerpts, transcript turns, tool calls, before-and-after rewrites, callouts and measurement tables, choosing light, dark or print mode, saving charts so they take the page colour, and finding characters the fonts cannot print (emoji such as a check mark, or hanja in Pretendard text), which the build does not report."
+description: "Use when writing up an analysis of an AI agent's context (system prompts, instruction files, skills, memory, tool results, transcripts) as a PDF report or slide deck with the Hanji LaTeX article class and Beamer theme (latex-hanji): installing the class, theme and fonts, building from LaTeX, Markdown or Org with hanji-export, choosing the blocks for prompt excerpts, transcript turns, tool calls, before-and-after rewrites, callouts and measurement tables, choosing light, dark or print mode, saving charts so they take the page colour, and acting on hanji-export's warning about characters the fonts cannot print (emoji such as a check mark, or hanja in Pretendard text), which print as boxes while the build still succeeds."
 license: CC-BY-4.0
 ---
 
@@ -13,7 +13,7 @@ Ask these before you start a write-up with Hanji, and again before you share the
 1. **Which way do I write, LaTeX, Markdown or Org, and what must be installed first?** All three end in the same PDF through one command. Each needs XeLaTeX and three fonts. Markdown also needs pandoc, and Org needs Emacs.
 2. **Which block fits what I am quoting, a prompt, a transcript turn, a rewrite or a measurement?** Each has its own block, so a reader can tell a quoted prompt from the agent's reply and from your own text.
 3. **Which mode do I build, light, dark or print, and what keeps the text readable in it?** The three modes share one set of colour names. The tests check each text colour against the background it sits on.
-4. **What does a build that finishes without an error not tell me?** It does not tell you that every character printed.
+4. **What does a build that finishes without an error not tell me?** It does not tell you that every character printed. A character the fonts lack still builds, as a box, and only a warning from `hanji-export` says so.
 
 ## Guide
 
@@ -54,7 +54,7 @@ hanji-export notes.md --mode dark
 hanji-export talk.md --beamer --output slides.pdf
 ```
 
-The PDF is written next to the input unless `--output` names another place. `hanji-export` builds in a temporary folder and keeps only the PDF, so the LaTeX log is deleted with the folder. When LaTeX stops on an error, `hanji-export` prints the error and exits with a failure.
+The PDF is written next to the input unless `--output` names another place. `hanji-export` builds in a temporary folder and keeps only the PDF; the LaTeX log is deleted with the folder. When LaTeX stops on an error, `hanji-export` prints the error and exits with a failure. A character missing from the fonts does not stop LaTeX: `hanji-export` writes the PDF, exits as usual, and prints a warning naming each such character and its font.
 
 ### Step 3: put each thing you quote in its own block
 
@@ -95,8 +95,8 @@ Run these before you share a report or a deck:
 
 - `kpsewhich` finds both `hanji-article.cls` and `beamerthemehanji.sty`.
 - The PDF builds in each mode you will share, and you looked at every page in each.
-- Every emoji, hanja or unusual symbol in the source appears in the PDF's text as often as in the source (`pdftotext`, then `grep -c`).
-- The details on page one (author, version, licence, metrics) say what you mean. Set `\license{…}` to your document's licence.
+- `hanji-export` printed no warning about missing characters in any mode you will share.
+- The details on page one (author, version, licence, metrics) say what you mean. Page one names a licence only when you set `\license{…}`.
 - Every number that did not come from a real run is labelled illustrative on the page, as the repository's samples do.
 - Each included chart is saved on a transparent background, with ink that suits the mode.
 - If you changed the class, the theme or the templates, `bash tests/run.sh` passes.
@@ -106,7 +106,7 @@ Run these before you share a report or a deck:
 Keep these limits in mind when you rely on this guide:
 
 - The contrast test checks the pairs of text colour and background it declares, against WCAG's minimum for normal text [1]. It does not check images or charts you include, nor WCAG's separate criterion for the contrast of non-text elements [1].
-- The tests run on the repository's samples and fixtures, not on your document. `hanji-export` reports a LaTeX error, but not a missing character.
+- The tests run on the repository's samples and fixtures, not on your document. `hanji-export` reports a LaTeX error and warns about a missing character, but a missing character does not change its exit status, and it does not report a line that runs past the margin (an overfull box).
 - Pretendard has no hanja. Neither Noto Serif CJK KR nor Pretendard has emoji such as the check mark.
 - The output is PDF only.
 - The repository was tested with TeX Live 2026. Other versions were not tested. The fonts are not included.
