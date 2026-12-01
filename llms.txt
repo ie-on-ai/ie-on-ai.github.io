@@ -39,6 +39,15 @@ Which unknowns must the experiments pin down, how precisely, and can the candida
 - https://ie-on-ai.github.io/skills/en/cutting-runs-with-simulation/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/cutting-runs-with-simulation/SKILL.md
 
+### Five questions for an equipment dataset you've never seen
+
+Which of the five questions about equipment can this dataset answer, and which can it not? What does the machine do, how was its data collected, and what does the collection miss? What do the files really hold, unit by unit, and which events that moved the machine left no record? Which meanings in the data did I infer rather than read, and what was each one checked against?
+
+- https://ie-on-ai.github.io/en/guides/five-questions-equipment/
+- https://ie-on-ai.github.io/ko/guides/five-questions-equipment/
+- https://ie-on-ai.github.io/skills/en/five-questions-equipment/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/five-questions-equipment/SKILL.md
+
 ### Setting up the Hanji colorscheme across your tools
 
 Which file do I install for each of my tools, and how do I switch between light and dark? Does the text stay readable on warm paper and on espresso, and what exactly was checked? How do I change one colour and regenerate every theme without breaking the others? What does a passing check not tell me?
