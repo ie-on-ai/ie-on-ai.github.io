@@ -110,6 +110,15 @@ Were the periods, items, bands and assumed-input ranges fixed before any measure
 - https://ie-on-ai.github.io/skills/en/testing-a-floor-heating-model/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/testing-a-floor-heating-model/SKILL.md
 
+### Testing a finding on equipment data before you trust it: hold back, rehearse, fix the rules
+
+Which part of the data did I set aside before looking, and what can a verdict on it stand for? What is the deciding number for each hypothesis, and where are its lines for supported, rejected and cannot tell? Which plain rival was scored by the same rule, and does the method beat it? What had I already seen when I wrote the rules, and what did an independent review change?
+
+- https://ie-on-ai.github.io/en/guides/testing-an-equipment-finding/
+- https://ie-on-ai.github.io/ko/guides/testing-an-equipment-finding/
+- https://ie-on-ai.github.io/skills/en/testing-an-equipment-finding/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/testing-an-equipment-finding/SKILL.md
+
 ### Turning shop-floor problems into math problems
 
 In this production problem, what is decided, what limits that decision, and what is maximised or minimised? Is this problem a product mix under limited capacity, that is, a shape an LP can solve? How much more profit does one more hour on the bottleneck machine group bring, and over what range does that value hold? What checked the solver's answer, other than the optimal status the solver reports?

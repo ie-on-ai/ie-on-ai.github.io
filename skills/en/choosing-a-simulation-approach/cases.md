@@ -1,6 +1,6 @@
 # Evidence from our own public cases
 
-Each block shows one class or one evidence row of SKILL.md on a case we ran, with its numbers and the guide that shows it in full. All cases ran on public papers, public data and synthetic values; Claude sessions ran them. **None of these models is validated.** Numbers are those of the guides, which name their sources.
+Each block shows one class or one evidence row of SKILL.md on a case we ran, with its numbers and the guide that shows it in full. All cases ran on public papers, public data and synthetic values; they were run with an AI assistant. **None of these models is validated.** Numbers are those of the guides, which name their sources.
 
 Guides (on the site, under /en/guides/ and /ko/guides/):
 - `checking-a-warpage-model`: Checking a warpage model.

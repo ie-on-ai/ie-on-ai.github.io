@@ -83,6 +83,8 @@ The guide [Reading one equipment signal: activation, ramp-up, steady state, ramp
 
 Before any model, write which parts of the question the dataset can answer, which it can only describe, and which it cannot answer at all. If you go on to test hypotheses, fix the decision rules before the first test runs, and record what you had already seen when you wrote them. A pattern on two units is a description, not a warning time.
 
+If you expect to test anything, set part of the data aside before Step 3 reads any values. The guide [Testing a finding on equipment data before you trust it](https://ie-on-ai.github.io/en/guides/testing-an-equipment-finding/) takes the testing from there.
+
 ## Checks
 
 Run these on your own write-up before you fit a model:
@@ -102,7 +104,7 @@ Run these on your own write-up before you fit a model:
 Keep these limits in mind when you rely on this guide:
 
 - The five questions are a working frame for equipment, not a standard. SEMI E10 is named only for the states and utilization in question 1.
-- The guide tells you what a dataset can and cannot answer before modelling. It does not tell you whether a model fitted afterwards is right.
+- The guide tells you what a dataset can and cannot answer before modelling. It does not tell you whether a model fitted afterwards is right; the testing guide linked in Step 9 covers that.
 - The worked example and the compressor show the method, not results that carry over to other equipment.
 - Moving one cut at a time shows whether a single cut decides the answer. It does not test cuts moved together.
 - An inferred meaning stays an inference after its check. The check shows that the meaning fits the data, not that anyone documented it.
