@@ -79,6 +79,15 @@ What will the result decide, and is that a ranking of options or a value held ag
 - https://ie-on-ai.github.io/skills/en/ranking-pipe-spacings/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/ranking-pipe-spacings/SKILL.md
 
+### Reading one equipment signal: activation, ramp-up, steady state, ramp-down
+
+What switches the machine into the state where this signal means something, and how do I read that state from the data? Which readings belong to the ramp-up and the ramp-down, and where exactly did I cut them off? What holds steady inside the state, a level or a rate, and is that the only thing I compare? Does the answer change when one cut is moved?
+
+- https://ie-on-ai.github.io/en/guides/reading-an-equipment-signal/
+- https://ie-on-ai.github.io/ko/guides/reading-an-equipment-signal/
+- https://ie-on-ai.github.io/skills/en/reading-an-equipment-signal/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/reading-an-equipment-signal/SKILL.md
+
 ### Before you trust a simulation result: reviewing warpage and stress reports
 
 What was this simulation result checked against, its own equations or a measurement? Has the number I am asked to use stopped changing as the mesh was refined, and can it stop at all? Which assumptions does the result rest on, and are they written beside it? When an AI surrogate reports its accuracy, accurate against what, and on which cases?

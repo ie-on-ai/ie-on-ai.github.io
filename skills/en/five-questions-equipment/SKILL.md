@@ -77,6 +77,8 @@ A value means something only inside the context that sets it. For each parameter
 
 Then move each cut, one at a time, and check that the answer does not depend on it.
 
+The guide [Reading one equipment signal: activation, ramp-up, steady state, ramp-down](https://ie-on-ai.github.io/en/guides/reading-an-equipment-signal/) sets this step out phase by phase, with its own checks.
+
 ### Step 9: write what the dataset can answer
 
 Before any model, write which parts of the question the dataset can answer, which it can only describe, and which it cannot answer at all. If you go on to test hypotheses, fix the decision rules before the first test runs, and record what you had already seen when you wrote them. A pattern on two units is a description, not a warning time.
