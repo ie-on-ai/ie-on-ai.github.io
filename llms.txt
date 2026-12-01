@@ -48,7 +48,9 @@ Which of the five questions about equipment can this dataset answer, and which c
 - https://ie-on-ai.github.io/skills/en/five-questions-equipment/SKILL.md
 - https://ie-on-ai.github.io/skills/ko/five-questions-equipment/SKILL.md
 - https://ie-on-ai.github.io/en/guides/five-questions-equipment/card-00/ (Card 0: a metro train's air compressor, reading normal operation first)
+- https://ie-on-ai.github.io/en/guides/five-questions-equipment/card-01/ (Card 1: a semiconductor line (SECOM), can its process signals tell later fails from passes?)
 - https://ie-on-ai.github.io/ko/guides/five-questions-equipment/card-00/ (카드 0: 지하철 열차 공기 압축기, 정상 운전부터 읽기)
+- https://ie-on-ai.github.io/ko/guides/five-questions-equipment/card-01/ (카드 1: 반도체 라인(SECOM), 공정 신호로 나중의 불량을 가려낼 수 있나)
 
 ### Setting up the Hanji colorscheme across your tools
 
