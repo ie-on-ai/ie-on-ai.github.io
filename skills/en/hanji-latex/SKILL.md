@@ -17,7 +17,7 @@ Ask these before you start a write-up with Hanji, and again before you share the
 
 ## Guide
 
-An analysis of an AI agent's context asks how its system prompt, instruction files, skills, memory and tool results are put together, and what changes when one of them is rewritten. A write-up of such an analysis quotes things that ordinary report templates handle badly: long prompts, the turns of a session between a user, the agent and its tools, a rule before and after a rewrite, and tables of measurements. latex-hanji is a XeLaTeX article class and a Beamer theme built around those quotations, in the colours of the Hanji colorscheme. It has three modes: light (warm paper), dark (espresso) and print (white paper, readable in black and white).
+latex-hanji is a XeLaTeX article class and a Beamer theme built around the quotations such a write-up needs, in the colours of the Hanji colorscheme. It has three modes: light (warm paper), dark (espresso) and print (white paper, readable in black and white).
 
 ![A report page in light mode: the end of a prompt excerpt, a user turn, an assistant turn, a tool call and its result, a finding, and a before-and-after rewrite](/guides/hanji-latex/article-page.png)
 

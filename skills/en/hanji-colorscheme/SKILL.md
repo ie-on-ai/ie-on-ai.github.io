@@ -17,7 +17,7 @@ Ask these before you install Hanji in a tool, and again before you change one of
 
 ## Guide
 
-Hanji is a colorscheme in two themes: light is warm paper (`#F3EDDF`) with dark ink, and dark is espresso (`#1E1C1A`) with warm light ink. Every theme file comes from one palette, `hanji-palette/src/hanji_palette/palette_data.py`, through one generator per tool. This site uses the same two backgrounds.
+Hanji is a colorscheme in two themes: light is warm paper (`#F3EDDF`) with dark ink, and dark is espresso (`#1E1C1A`) with warm light ink. The palette is the file `hanji-palette/src/hanji_palette/palette_data.py`. This site uses the same two backgrounds.
 
 ### Step 1: find your tool's folder and its README
 
