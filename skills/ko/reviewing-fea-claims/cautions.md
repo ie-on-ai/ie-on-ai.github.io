@@ -1,6 +1,6 @@
 # FEA practice cautions (17), from public FEA videos
 
-Quotes are verbatim from saved transcripts of the videos (video id, [mm:ss]); all 128 were checked against those transcripts. Lines marked **[mine]** are the reviewer's own knowledge, not the video's. Public material only.
+Quotes are verbatim from the videos' YouTube captions (video id, [mm:ss] = start of the stretch of captions that holds the quote); all 128 were checked against the captions YouTube served on 2026-12-11. `[ASR: …]` gives the word the speaker most likely said where the automatic captions misheard. Lines marked **[mine]** are the reviewer's own knowledge, not the video's. Public material only.
 
 Lines marked **Authority** were added after a check of the literature on 2026-11-29. Each names a standard, report or paper that states the caution's point, paraphrased (not quoted), with its locator; "indirect" means it was read only through an abstract or through a description by others. Where no authority was found, the line says that the point is practice. The full references are at the end of this file. Quote only the video lines above them; cite an authority by its reference.
 
@@ -36,7 +36,7 @@ Plain restatement: 2D, symmetry and reduced models are a choice made from the qu
 - `Ll4ycP5bzOA` [05:14] "it's far better to actually check yourself isn't it" (Enterfea)
 - `H5oqLiwGXlo` [02:12] "the coefficients of linear thermal expansion do not depend on temperature" (A clockwise orange; one of Timoshenko's hypotheses)
 - `H5oqLiwGXlo` [03:18] "the last hypothesis simply says the beam theory is valid" (A clockwise orange)
-- `idAJ1BAqDNs` [06:34] "this work is based on the hypothesis that the STP was Slender" [ASR: strip] (A clockwise orange)
+- `idAJ1BAqDNs` [06:34] "this work is based on the hypothesis that the strip was slender" (A clockwise orange)
 
 Plain restatement: compare the FEM with a closed form for a case you can solve by hand. The closed form itself holds only under its own assumptions (constant CTE, slender beam).
 
@@ -218,13 +218,13 @@ Plain restatement:
 **Authority:** Oberkampf, Trucano and Hirsch [1], §2.4.5, p. 47: a comparison of colour contours, which they call the viewgraph norm, supports no quantitative validation statement. The missing peak at a real stress raiser has no counterpart in the sources read.
 
 ### C15. The measurement side has its own choices (relevant to validation)
-- `C5gr7k9XLJc` [06:24] "which is a maximum versus minimum distance within the Dawn Of Interest" [ASR: zone of interest] (EAG webinar, Pierre)
+- `C5gr7k9XLJc` [06:24] "which is a maximum versus minimum distance within the the not interest" [ASR: zone of interest] (EAG webinar, Pierre)
 - `C5gr7k9XLJc` [06:24] "we see the shape change from concave shape to convex shape" (EAG webinar)
-- `C5gr7k9XLJc` [07:31] "temperature profile is room temperature up to 260 degrees C" (EAG webinar)
+- `C5gr7k9XLJc` [07:31] "temperature profile is room temperature up to 260° C" (EAG webinar)
 - `C5gr7k9XLJc` [14:03] "the X Y pixel size is um important information" (EAG webinar)
 - `C5gr7k9XLJc` [33:34] "the local like unit deformation depend on the location" (EAG webinar)
-- `C5gr7k9XLJc` [31:57] "the initial shape to see the trend as we got to room temperature which is a relative voltage" [ASR: warpage] (EAG webinar)
-- `C5gr7k9XLJc` [40:35] "the warpage is uh quite different according to the samples" (EAG webinar)
+- `C5gr7k9XLJc` [31:57] "the initial shape to see the trend as regard to room temperature which is a relative warpage" (EAG webinar)
+- `C5gr7k9XLJc` [40:35] "warpage is are quite different to the samples" (EAG webinar)
 - `5pyb5pxh1DQ` [00:35] "will have shape to them of some sort and that can come from their production process" (Akrometrix, Neil)
 - `5pyb5pxh1DQ` [03:58] "It really changed actually on the cool down." (Akrometrix)
 - `5pyb5pxh1DQ` [06:12] "that accuracy is generally going to get worse as the projection gets larger" (Akrometrix)
