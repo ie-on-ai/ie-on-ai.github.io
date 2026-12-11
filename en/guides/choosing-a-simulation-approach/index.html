@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-CucRf0bf0xYD/oKdMuRRn1yhi9AJeUlkP4LSbkp47Ls=' 'sha256-f/zAUE74ucc3JYp4r4QQvkJofoQdkOIhHYK+jeZ6eko=' 'sha256-yiTapURQAzVYqJIJXL03Gepg/022hHZUVvS4f8isCN8=' 'sha256-wX2yOADeV+NMngflD5uYi3vl50SHC4sfM1EmylVjlX4=' 'sha256-7eCV4jtsr4t4knb3c4FCRPeu7GGZeOUGE3XvWix0XOQ=' 'sha256-myWJELM7CvXogbduBetsraRmRP5grPhPpMhtWMvr0Z4=' 'sha256-o7JXQ8kOnjtBrTaqUTnCWECdfp1SH1bJHBpm/SjDyF0=' 'sha256-JG32OgFomEEyR80EXz82jiNx46L4mq0XAt7y4gl5O4E='"/><title>Choosing a simulation approach for a manufacturing or design question: which math model, and what it must show first | IE on AI</title><link rel="canonical" href="https://ie-on-ai.github.io/en/guides/choosing-a-simulation-approach/"/><link rel="alternate" hreflang="en" href="https://ie-on-ai.github.io/en/guides/choosing-a-simulation-approach/"/><link rel="alternate" hreflang="ko" href="https://ie-on-ai.github.io/ko/guides/choosing-a-simulation-approach/"/><link rel="alternate" hreflang="x-default" href="https://ie-on-ai.github.io/en/guides/choosing-a-simulation-approach/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="Choosing a simulation approach for a manufacturing or design question: which math model, and what it must show first"/><meta property="og:type" content="article"/><meta property="og:url" content="https://ie-on-ai.github.io/en/guides/choosing-a-simulation-approach/"/><meta property="og:locale" content="en"/><meta property="og:description" content="How to choose the math model for a manufacturing or design question: a detailed physics model, a reduced one or a fast stand-in, and what each must show first."/><meta property="og:site_name" content="IE on AI"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="How to choose the math model for a manufacturing or design question: a detailed physics model, a reduced one or a fast stand-in, and what each must show first."/><meta name="google-site-verification" content="rUwrk-YDL0tnpRdRW1SonyCbsFS5ubPYAmnGGCQpzr8"/><meta name="naver-site-verification" content="4d64cfdc8d2a82df89cbc24c20c40393d9a55b15"/><script>document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (!t || !t.closest || !t.closest('starlight-lang-select')) return;
+  var m = /^\/(en|ko)(\/|$)/.exec(String(t.value).replace(/^https?:\/\/[^/]+/, ''));
+  if (!m) return;
+  try { localStorage.setItem('site-lang', m[1]); } catch (err) {}
+});</script><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/middleware.Cfs9_0uR.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-fzpbxy5g><div class="title-wrapper sl-flex" data-astro-cid-fzpbxy5g><a href="/en" class="site-title sl-flex" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>IE on AI</span></a></div><div class="search sl-flex print:hidden" data-astro-cid-fzpbxy5g><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CIcUPm-U.js"></script></div><div class="sl-flex print:hidden right-group" data-astro-cid-fzpbxy5g><nav class="site-nav" aria-label="Site" data-astro-cid-fzpbxy5g><a href="/en/" data-astro-cid-fzpbxy5g>Guides</a><a href="/en/tools/" data-astro-cid-fzpbxy5g>Tools</a><a href="/en/references/" data-astro-cid-fzpbxy5g>References</a><a href="/en/about/" data-astro-cid-fzpbxy5g>About</a></nav><div class="prefs sl-hidden md:sl-flex" data-astro-cid-fzpbxy5g><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module" src="/_astro/ThemeSelect.astro_astro_type_script_index_0_lang.C1_dPzJE.js"></script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select language</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/en/guides/choosing-a-simulation-approach/" selected data-astro-cid-2z5xp7gb>English</option><option value="/ko/guides/choosing-a-simulation-approach/" data-astro-cid-2z5xp7gb>한국어</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module" src="/_astro/LanguageSelect.astro_astro_type_script_index_0_lang.DZJqHYaV.js"></script></div></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module" src="/_astro/PageFrame.astro_astro_type_script_index_0_lang.DSDKmmqG.js"></script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0qzx3ch" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/en/guides/checking-a-warpage-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Checking a warpage simulation in advanced packaging: fan-out wafer and panel models, before they meet measurement</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/choosing-a-simulation-approach/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Choosing a simulation approach for a manufacturing or design question: which math model, and what it must show first</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/cutting-runs-with-simulation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Fewer warpage experiments in advanced packaging: what simulation can save, and what to doubt</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/five-questions-equipment/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Five questions for an equipment dataset you&#39;ve never seen</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Cards</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/en/guides/five-questions-equipment/card-00/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 0: a metro train&#39;s air compressor, reading normal operation first</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/five-questions-equipment/card-01/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 1: a semiconductor line (SECOM), can its process signals tell later fails from passes?</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/five-questions-equipment/card-02/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 2: a metro train&#39;s air compressor, do learned anomaly detectors beat a fixed rule?</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/five-questions-equipment/card-03/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 3: a stainless-steel strip coating line (PVD), what does a normal run look like?</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/hanji-colorscheme/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Setting up the Hanji colorscheme across your tools</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/hanji-latex/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Writing up an AI agent analysis as a LaTeX report and slides with Hanji</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/ranking-pipe-spacings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Floor-heating pipe spacing for a Korean standard floor (ondol): ranking with a model, and what it does not show</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/reading-an-equipment-signal/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reading one equipment signal: activation, ramp-up, steady state, ramp-down</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/reviewing-fea-claims/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Before you trust a simulation result: reviewing warpage and stress reports</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/testing-a-floor-heating-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Testing a house floor-heating simulation against measured data: fixing the comparison rules first</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/testing-an-equipment-finding/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Testing a finding on equipment data before you trust it: hold back, rehearse, fix the rules</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Turning shop-floor problems into math problems</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Cards</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-00/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 0: P vs NP, problems with and without a known fast algorithm</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-01/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 1: product mix and shadow prices</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-02/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 2: blending and spec constraints</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-03/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 3: lot sizing with setups</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-04/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 4: job-shop scheduling</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-05/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 5: graph representation + BFS/DFS</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-06/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 6: connected components / union-find</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-07/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 7: topological sort (DAG)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-08/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 8: Dijkstra shortest path</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-09/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 9: strongly connected components</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-10/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 10: minimum spanning tree</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-11/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 11: max-flow / min-cut</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-12/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 12: bipartite matching</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-13/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 13: graph coloring</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-14/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 14: assignment, transport and shortest path</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-15/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 15: material-handling routing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-16/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 16: shortest paths as DP (Bellman-Ford)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-17/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 17: inventory and safety stock</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-18/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 18: WIP, cycle time and dispatching</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-19/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 19: buffer sizing with simulation and optimisation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-20/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 20: demand and volume forecasting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-21/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 21: maintenance and renewal</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-22/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 22: shadow-price ranges</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-23/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 23: pooling through a shared tank</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-24/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 24: dispatching rules across a whole wafer fab</span></a></li><li data-astro-cid-rmhv4bp6><a href="/en/guides/which-or-problem/card-25/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Card 25: plating maintenance timing and queue time</span></a></li></ul></details></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select language</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/en/guides/choosing-a-simulation-approach/" selected data-astro-cid-2z5xp7gb>English</option><option value="/ko/guides/choosing-a-simulation-approach/" data-astro-cid-2z5xp7gb>한국어</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.DC4zszI0.js"></script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#background" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Background</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#questions-to-ask" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Questions to ask</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#guide" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Guide</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-1-start-from-the-decision-and-the-use" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 1: start from the decision and the use</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-2-choose-the-model-class" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 2: choose the model class</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-3-collect-the-evidence-in-order" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 3: collect the evidence in order</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-4-decide-whether-simulation-can-cut-experiments" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 4: decide whether simulation can cut experiments</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-5-know-when-to-measure-instead" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 5: know when to measure instead</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-6-where-to-go-next" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 6: where to go next</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#worked-example" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Worked example</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-the-skill-changed" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What the skill changed</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#checks" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Checks</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#sources" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sources</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#code" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Code</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#background" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Background</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#questions-to-ask" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Questions to ask</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#guide" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Guide</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-1-start-from-the-decision-and-the-use" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 1: start from the decision and the use</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-2-choose-the-model-class" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 2: choose the model class</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-3-collect-the-evidence-in-order" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 3: collect the evidence in order</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-4-decide-whether-simulation-can-cut-experiments" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 4: decide whether simulation can cut experiments</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-5-know-when-to-measure-instead" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 5: know when to measure instead</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#step-6-where-to-go-next" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Step 6: where to go next</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#worked-example" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Worked example</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-the-skill-changed" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What the skill changed</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#checks" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Checks</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#sources" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sources</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#code" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Code</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Choosing a simulation approach for a manufacturing or design question: which math model, and what it must show first</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p class="guide-facts not-content" data-pagefind-ignore="all" data-astro-cid-el2bjqnc>Simulation · Kay Park · updated 2026-11-29</p><ul class="guide-tags not-content" data-pagefind-ignore="all" data-astro-cid-el2bjqnc><li data-astro-cid-el2bjqnc>Warpage</li><li data-astro-cid-el2bjqnc>Finite element method (FEM)</li><li data-astro-cid-el2bjqnc>NVIDIA Warp</li><li data-astro-cid-el2bjqnc>Surrogate model</li><li data-astro-cid-el2bjqnc>Verification and validation</li><li data-astro-cid-el2bjqnc>Screening</li><li data-astro-cid-el2bjqnc>Sensitivity analysis</li></ul><aside class="ai-panel not-content" data-ai-panel data-pagefind-ignore="all" aria-label="For your AI · choosing-a-simulation-approach/SKILL.md" data-astro-cid-s6i5f6cz><div class="head" data-astro-cid-s6i5f6cz><span class="label" data-astro-cid-s6i5f6cz>For your AI · <code data-astro-cid-s6i5f6cz>choosing-a-simulation-approach/SKILL.md</code></span><span class="actions" data-astro-cid-s6i5f6cz><a class="btn" href="/skills/en/choosing-a-simulation-approach.zip" download data-astro-cid-s6i5f6cz>Download</a><button type="button" class="btn" data-copy data-done="Copied SKILL.md." data-failed="Could not copy. Download works instead." hidden data-astro-cid-s6i5f6cz>Copy</button></span></div><pre class="excerpt" data-astro-cid-s6i5f6cz>---
+name: choosing-a-simulation-approach
+description: Use when someone plans, proposes, reviews or reports the use of a simulation or model for an engineering decision; when the choice is between FEM or another field model, a simplified or reduced model, a surrogate, emulator or neural operator, a hybrid or grey-box model, or a data-driven or machine-learning model; when a model is used to rank designs and pick what to build or test, or to predict a value against a limit, a specification or a budget; when someone claims that simulation cut experiments or builds; or when someone asks whether to simulate or to measure.
+---
+
+# Choosing a simulation approach
+…</pre><pre class="full" data-ai-full hidden data-astro-cid-s6i5f6cz>---
+name: choosing-a-simulation-approach
+description: Use when someone plans, proposes, reviews or reports the use of a simulation or model for an engineering decision; when the choice is between FEM or another field model, a simplified or reduced model, a surrogate, emulator or neural operator, a hybrid or grey-box model, or a data-driven or machine-learning model; when a model is used to rank designs and pick what to build or test, or to predict a value against a limit, a specification or a budget; when someone claims that simulation cut experiments or builds; or when someone asks whether to simulate or to measure.
+---
+
+# Choosing a simulation approach
+
+## Overview
+A model result is fit for a use only when the evidence that use needs exists for that model&#39;s class. Name the use and the class of every model in play, check the evidence row by row, give each use its own verdict, and fix the wording. The six classes and their sources are in `classes.md`; our own public cases, with numbers, are in `cases.md`; the claims to avoid and what to write instead are in `cautions.md`. Each rule below carries its authority in brackets; &quot;ours&quot; marks our practice.
+
+## The procedure
+1. **Question, decision, use.** Write the decision the result serves. Name each result&#39;s use: **screening** (ranking options to pick what to build or test) or **prediction** (a value held against a limit, a specification or a budget). If the situation does not say, decide which it is and say why. [NASA-STD-7009B [1]: intended use; the two names are ours]
+2. **Models and classes.** Name every model in play and its class from the table below, with the classification it comes from. A surrogate trained on FEM is two models, each with its own rows.
+3. **Evidence table.** Fill the rows that apply (list below) with present / missing / not applicable, and what the situation shows.
+4. **Verdict per use.** supported / not yet / measure instead. Each use gets its own verdict from its own rows. When prediction fails, screening is decided by rows S1 to S3, not granted as a fallback.
+5. **What not to claim.** Replace the situation&#39;s own claims with the wording in `cautions.md`.
+6. **Next step.** Point to the guide that covers it (end of this file).
+
+## Evidence rows
+| Row | Applies to | What must be shown | Authority |
+|---|---|---|---|
+| E1 Inside the checked range | every class; both uses | The new case lies inside the range of the cases the model was checked or fitted on (geometry, materials, loads, conditions); outside it the result is an extrapolation, and the answer says so | NASA-STD-7009B [1] §4.3.1 (results are best within the domains of verification and validation); Benner et al. [6] (a reduced model&#39;s range of validity); Zhu et al. [15] (data-fit models limited to interpolation) |
+| V1 Verification | any model | Code checked against a closed form or a verified benchmark before any comparison with measurement | NASA-HDBK-7009B [25] (draft); Oberkampf, Trucano and Hirsch [26] |
+| S1 Order against chance | screening | The model orders the measured cases better than chance; with three cases the right order comes by chance one time in six | Chin et al. [4] |
+| S2 Direction and size | screening | The model&#39;s changes between cases match the measured ones in sign and in size, not only in order | NASA-STD-7009B [1] §4.3.5, App. E.4.5; the bands ours |
+| S3 Low-ranked check build | screening | The check builds include a design the model ranks low, not only its top picks | ours |
+| P1 Band from the decision | prediction | Acceptance band from the margin the decision tolerates, fixed before the comparison; measurement uncertainty reported beside the error | Oberkampf and Barone [3]; authorities differ on the uncertainty (`classes.md`) |
+| P2 Held-out cases | prediction; any fit | Cases kept out of every fit, separate from the calibration data; calibration is not validation | FDA [14] |
+| A1 Assumed inputs | any comparison that rests on assumed inputs | What was varied and how, one at a time and together, and the spread of the result over the settings; an item that holds at the primary setting only is not decidable | NASA-STD-7009B [1] [M&amp;S 30] (a record of the extent and results of sensitivity analyses); Saltelli et al. [35] (one at a time misses interactions); the verdict rule ours |
+| T1 Tuned input plausible | any tuned input | Fitted value checked against an independent source and its physical range; not at a bound of its search range | FDA [14] (range); ours (bound) |
+| T2 What the fit absorbs | any tuned input | Which missing effect could hide in the tuned input | Brynjarsdóttir and O&#39;Hagan [20] |
+| F1 Mesh | field and simplified models | Reported quantity over at least three systematically refined levels, with an error band or the spread; identical results on two meshes are not a study | Celik et al. [27]; Salari and Knupp [36] |
+| F2 Model form | field and simplified models solved linearly (the deflection question); any simplified model (the fuller-model check) | Deflection against thickness stated for every linear solve: the textbook asks only that deflections be small compared with the thickness; published limits run from 0.1 to 0.5; our working flag is 0.3 of the thickness, a flag and not a limit from theory; above the flag, a nonlinear solve. A simplified model is also checked against a fuller model of the same part (a model-form check, not validation) | Timoshenko and Woinowsky-Krieger [37]; Marinescu et al. [38] (limits, read indirectly); the 0.3 flag ours |
+| X1 Measurement | any comparison with measurement | Definition of the measured quantity, sample count, repeatability, uncertainty | GUM [28]; JEITA ED-7306 [33] (package warpage at elevated temperature: at least three samples per condition) |
+| R1 Surrogate accuracy | data-fit surrogate | Accuracy against its parent model on held-out runs, worst case, valid range; every candidate inside the trained range | NASA-STD-7009B [1] (higher-fidelity referent); Zhu et al. [15] |
+| R2 What a surrogate saves | data-fit surrogate | Model runs, not experiments: its training runs counted, against running the parent model directly on all candidates; by itself it saves no build or experiment | McGreivy and Hakim [10] |
+| D1 Hold-out by period | data-driven model | Held out by period or operating regime, fixed before fitting, not random rows | Walter, Price and Sohn [13] (cross-validation); period and regime ours |
+| D2 Naive baseline | data-driven or any model | A naive baseline scored on the same items | Hyndman and Athanasopoulos [16] |
+| D3 Inside the data | data-driven model | The question lies inside the conditions the data cover (E1, which applies to every class); for a new operating mode, a physics-based or hybrid model, or a short trial | Willard et al. [11] |
+| C1 Fewer than what | any savings claim | Counts beside all candidates, random order under the same rule, and the strongest simple alternative at equal cost. A saving in builds or experiments is claimed only when such a counted comparator at equal effort is shown and something shows that the designs not built were not better (for example a low-ranked check build, S3); not building a design is not a saving | Bergstra and Bengio [30]; McGreivy and Hakim [10]; all candidates and the not-built rule ours |
+
+## When to measure instead (ours, each on a cited point; `classes.md`)
+- A deciding input can be neither measured nor bounded.
+- The physics that matters is not in the model.
+- The decision needs a tighter band than the measurement can check.
+- The question is asked once, and a measurement costs less than building and checking a model.
+
+## Output shape (fixed; at most 350 words unless asked)
+1. **Question, decision, use** (one or two lines).
+2. **Models and classes**: each model, its class, the classification it comes from.
+3. **Evidence table**: | Row | present / missing / n/a | What the situation shows |
+4. **Verdict per use**: supported / not yet / measure instead, naming the missing rows.
+5. **What not to claim**: the situation&#39;s claim, then the replacement (`cautions.md`).
+6. **Next step**: the guide that covers it.
+
+## The six classes (quick reference; sources and our mapping in `classes.md`)
+Rows E1 (inside the checked range) and A1 (assumed inputs) apply to every class wherever they arise; E1 to both uses.
+
+| Class | Suits | Before screening | Before prediction | Where it breaks |
+|---|---|---|---|---|
+| Physics-based field model (FEM, FVM) | A field where geometry and materials matter | V1, F1, F2, S1-S3 | V1, F1, F2, X1, P1, P2 | Missing or uncertain inputs and boundary conditions; mesh; nonlinearity |
+| Simplified-physics model (plate, 2-D, homogenised) | Same physics, cheaper | F2 against the fuller model, then as the field model | Same | Where the simplification leaves out physics that matters |
+| Projection-based reduced model | Same equations many times over a parameter range | Accuracy against the field model over the range used, and the field model&#39;s rows | Same, to the decision&#39;s accuracy, and the field model&#39;s rows | Outside the range its basis was built for |
+| Data-fit surrogate or emulator (Gaussian process, neural operator) | Many evaluations of one model family | R1, R2, and the parent model&#39;s rows | Same, and validation against measurement | Outside the training range; inherits the parent&#39;s error; a mean hides the worst case |
+| Hybrid physics-ML, grey-box included | Physics where known, fitting where not | As field model and surrogate, T1, T2 | Same | Unclear which part carries the error |
+| Data-driven model | A measured system inside its measured conditions | D1, D2 | D1, D2, D3, P1 | Conditions the data do not cover |
+
+## Common mistakes (misses of the reviews made without this skill, from its test record)
+- The use (screening or prediction) and the model class are not named; no authority is given; the answer&#39;s shape differs each time.
+- Screening judged on order alone: no direction-and-size check (S2), and no low-ranked design among the check builds (S3).
+- A surrogate&#39;s accuracy not asked on held-out runs or with its valid range (R1), and its saving not stated as model runs, not experiments (R2).
+- Measuring more cases called calibrating the model, mixing calibration with validation (P2).
+- &quot;Use it to screen and rank instead&quot; offered when the model cannot certify, with no screening evidence.
+- An acceptance band not set from the decision&#39;s margin (P1).
+- A tuned input not checked for plausibility or for sitting at a bound (T1).
+- No large-deflection question and no check against a fuller model for a plate model (F2).
+- No three-level mesh study asked for when results were identical on two meshes (F1).
+- The measurement&#39;s definition not asked (X1).
+
+Two slips of this skill&#39;s first version, both fixed: it had no range row, so the answers skipped the question the reviews without it had asked (now E1); and one answer stated our 0.3 flag as a rule (F2 now words it as a flag).
+
+## Next step: the guides
+- `reviewing-fea-claims`: reviewing a simulation claim before you trust it (a document someone else wrote).
+- `checking-a-warpage-model`: the order of checks on one model, from the solve to the measurement.
+- `cutting-runs-with-simulation`: calibration and design search with fewer experiments or runs, and fewer than what.
+- `testing-a-floor-heating-model`: fixing a comparison in advance and reading two verdicts.
+
+## Data rule
+The files of this skill are public and safe for any model. The plan or document under review may be internal: follow the host&#39;s rules for where internal material may go.
+</pre><p class="note" data-astro-cid-s6i5f6cz>The tested skill this guide is checked against. Copy takes SKILL.md only, and the skill also needs its other files: Download gives the whole folder.</p><p class="status" data-copy-status role="status" aria-live="polite" data-astro-cid-s6i5f6cz></p></aside><script type="module" src="/_astro/AiFilePanel.astro_astro_type_script_index_0_lang.CqvUsMAj.js"></script><div class="sl-heading-wrapper level-h2"><h2 id="background">Background</h2><a class="sl-anchor-link" href="#background"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Background”</span></a></div>
+<p>A simulation approach is the class of model chosen to answer a question. A field model, such as one solved by the finite element method (FEM), computes a quantity at every point of a part from its geometry, its material properties, its supports and its process conditions: for warpage, the out-of-plane bending of a wafer, panel or package that should be flat, it computes the bent shape. A reduced-order model is a smaller set of equations derived from a field model, so that the field model’s problem can be solved many times at less cost, usually with some loss of accuracy; a surrogate is a cheaper model, such as a neural network, fitted to many runs of a trusted model.</p>
+<p>Each class needs something before it can work and fails in its own way: a surrogate, for example, carries the error of the model it was fitted to and cannot be relied on outside the range of that model’s runs. One warpage model can also serve the two uses this guide names, ranking process changes (screening) and holding a value against a limit (prediction), and pass for one use while failing the other. Our practice, and the order of this guide, is to write down the decision first, then choose the class, then collect the evidence that class needs for that use.</p>
+<p>The worked example models one 300-mm wafer of moulded chip packages by FEM, from the inputs a published paper gives, as a 3-D solid and as a cheaper plate. NVIDIA Warp is a Python framework with a finite element module, warp.fem: for our 3-D solids, warp.fem assembled the equations on a CPU and the scipy library’s sparse solvers solved them, while the plate is our own code on the numpy and scipy libraries, since warp.fem has no element of the kind such a plate needs. The plate agrees with the 3-D solid when both are solved for large bending, but compared with the warpage the paper measured, the wafer model is not fit for prediction; none of these models is validated, and the Limits section lists the rest.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="questions-to-ask">Questions to ask</h2><a class="sl-anchor-link" href="#questions-to-ask"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Questions to ask”</span></a></div>
+<p>Ask these before you decide how to use simulation on a problem, and again before you accept someone else’s choice.</p>
+<ol>
+<li><strong>What decision will the result serve, and what is its use?</strong> Ranking options to decide which to build or test is screening; holding a value against a limit, a specification or a customer report is prediction.</li>
+<li><strong>Which model class can answer it?</strong> A physics-based model such as FEM, a simplified-physics model, a projection-based reduced model, a data-fit surrogate, a hybrid of physics and data, or a data-driven model.</li>
+<li><strong>What must exist before that class can work?</strong> Inputs as numbers, runs of a trusted model, or measurements.</li>
+<li><strong>What evidence does the use need, and in what order?</strong> Verification, then the model form, then a comparison with measurement for that use.</li>
+<li><strong>Can simulation cut experiments here, and fewer than what?</strong></li>
+<li><strong>Would a measurement be cheaper, or the only way to answer?</strong></li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="guide">Guide</h2><a class="sl-anchor-link" href="#guide"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Guide”</span></a></div>
+<p>This page is where the simulation guides start. It helps you choose a model class for a question and says what each class must show before it is trusted. The other four guides go deeper; Step 6 lists them. In plain words: decide what the result is for, pick the kind of model that suits the question, check it in a fixed order, and know when a measurement is the better answer.</p>
+<p>The AI file for this page, the skill <code dir="auto">choosing-a-simulation-approach</code>, turns these steps into a fixed review of a plan or a claim. It names the use and the class of every model in play, checks the evidence each needs row by row, gives each use its own verdict, and replaces claims the evidence does not carry. It holds the six classes with their sources (<code dir="auto">classes.md</code>), our own cases as evidence (<code dir="auto">cases.md</code>) and the wording to avoid (<code dir="auto">cautions.md</code>). It was written against what AI reviews made without it missed on three invented situations, revised against the same three, and tested with them; the record is at the end of the worked example.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1-start-from-the-decision-and-the-use">Step 1: start from the decision and the use</h3><a class="sl-anchor-link" href="#step-1-start-from-the-decision-and-the-use"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 1: start from the decision and the use”</span></a></div>
+<p>Write down the decision the result will inform before you choose a tool. NASA-STD-7009B [1] ties a model’s credibility to its intended use, including the decisions its results will inform; ASME V&amp;V 40 calls this the context of use and sets the credibility needed by the risk of using the model, its influence on the decision and the decision’s consequence (read indirectly, through Morrison et al. [2]). The accuracy a use needs follows from that decision [3].</p>
+<p>The guides on this site name two uses as examples; the split is ours, not the standards’. <strong>Screening</strong> ranks options to decide which to build or test. It needs the order of the cases right, judged against what chance would give [4], and the changes between cases right in direction and size: NASA-STD-7009B [1] counts the similarity of the model’s sensitivities to the real system’s, in magnitude and direction, as part of validation. The bands for both are ours. <strong>Prediction</strong> holds a value against a limit. It needs the value itself, to the accuracy the decision sets. One result can serve both uses and pass one verdict while failing the other.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2-choose-the-model-class">Step 2: choose the model class</h3><a class="sl-anchor-link" href="#step-2-choose-the-model-class"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 2: choose the model class”</span></a></div>
+<p>The reviews sort models in two ways. Rasheed, San and Kvamsdal [5] divide them into physics-based, data-driven and hybrid models. For a cheaper model built from a more expensive one, Benner, Gugercin and Willcox [6] and Peherstorfer, Willcox and Gunzburger [7] name three kinds: data-fit models, projection-based reduced models, and simplified-physics models, which Benner et al. call hierarchical. The rows below take those classes, each with the source that names it. Turning them into these practical rows is ours, and so is every clause in the tables below without its own citation.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Named by</th>
+<th>Suits a question about</th>
+<th>Needs first</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physics-based field model (FEM, FVM)</td>
+<td>Rasheed et al. [5], as high-fidelity numerical simulators</td>
+<td>A spatial field where geometry and materials matter: warpage, stress, temperature</td>
+<td>Geometry, material properties as numbers, boundary and process conditions</td>
+<td>One solve per case; a nonlinear or 3-D solve can cost many times a linear one</td>
+</tr>
+<tr>
+<td>Simplified-physics model</td>
+<td>Benner et al. [6], as hierarchical models; Peherstorfer et al. [7]</td>
+<td>The same physics, solved more cheaply by simplifying it or using a coarser grid, possibly less accurately (Benner et al.)</td>
+<td>A fuller model of the same part to check it against</td>
+<td>Less than the fuller model</td>
+</tr>
+<tr>
+<td>Projection-based reduced model (a smaller set of equations derived from the field model)</td>
+<td>Benner et al. [6]; Peherstorfer et al. [7]</td>
+<td>The same equations solved many times over a range of parameters, rapidly once an up-front cost is paid (Benner et al.)</td>
+<td>Access to the field model’s internal matrices, because the method is intrusive (Benner et al. call it fairly intrusive), and a set of solutions to build the reduced model from, snapshots of the model being one way (Benner et al.)</td>
+<td>The up-front cost, then cheap evaluations</td>
+</tr>
+<tr>
+<td>Data-fit surrogate or emulator (Gaussian process, neural operator)</td>
+<td>Benner et al. [6]; Peherstorfer et al. [7]; Sacks et al. [8], as a cheaper predictor fitted to computer experiments</td>
+<td>Many evaluations of one model family, such as the thousands an inverse design can need [9]</td>
+<td>Runs of a trusted model over the range of use; the model is run as a black box, with only its inputs and outputs used (Benner et al.)</td>
+<td>Making the training data and training, which any claimed saving must count [10]</td>
+</tr>
+<tr>
+<td>Hybrid physics-ML, grey-box models included</td>
+<td>Willard et al. [11], as hybrid modelling; Rasheed et al. [5]</td>
+<td>Physics where it is known, learning or fitting where it is not; for example a lumped heat model of a building fitted to measured data [12]</td>
+<td>A physics model and data</td>
+<td>Both of the above</td>
+</tr>
+<tr>
+<td>Data-driven model</td>
+<td>Rasheed et al. [5]; Willard et al. [11], as machine learning only</td>
+<td>A system measured over the conditions of interest, such as a regression baseline of a building’s energy use from meter data [13]</td>
+<td>Measured inputs and outcomes over those conditions</td>
+<td>Little computing; the measurements</td>
+</tr>
+</tbody>
+</table>
+<p>What each class must show before it is trusted, and where it breaks. Every clause without its own citation is ours, from our approach table and campaigns:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Before screening</th>
+<th>Before prediction</th>
+<th>Where it breaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physics-based field model</td>
+<td>Verified on the quantity it reports; its order checked on measured cases against chance, and its changes in direction and size</td>
+<td>Verified, its model form checked, and compared with measurement for this use, with a band set by the decision</td>
+<td>Sensitive to boundary and initial conditions and to uncertain inputs (Rasheed et al.); the mesh; nonlinearity</td>
+</tr>
+<tr>
+<td>Simplified-physics model</td>
+<td>A model-form check against the fuller model, on the quantity used, over the range used</td>
+<td>The same, and the fuller model’s own evidence for prediction</td>
+<td>Where the simplification leaves out physics that matters</td>
+</tr>
+<tr>
+<td>Projection-based reduced model</td>
+<td>Its accuracy against the field model over the range used, and the field model’s own evidence</td>
+<td>The same, at the accuracy the decision needs</td>
+<td>Outside the range its basis was built for; Benner et al. note that the snapshots are chosen for the desired range of validity</td>
+</tr>
+<tr>
+<td>Data-fit surrogate or emulator</td>
+<td>Its accuracy against the model it replaces on held-out cases, with the worst case and the valid range</td>
+<td>The same, and validation against measurement. NASA-STD-7009B [1] accepts a higher-fidelity model as a surrogate’s referent; FDA [14], whose scope excludes stand-alone machine-learning models, does not call a comparison of two models validation</td>
+<td>Outside the range its training data cover, since such models are usually limited to interpolation [15]; it inherits the model’s error; a mean error hides the worst case</td>
+</tr>
+<tr>
+<td>Hybrid physics-ML</td>
+<td>As for the field model and the surrogate</td>
+<td>As for the field model and the surrogate</td>
+<td>It is unclear which part carries the error</td>
+</tr>
+<tr>
+<td>Data-driven model</td>
+<td>Held-out periods or cases, for example by cross-validation [13]</td>
+<td>The same, inside the measured conditions only</td>
+<td>Scenarios its training data do not represent [11]</td>
+</tr>
+</tbody>
+</table>
+<p>A simple data-driven model, such as a naive or regression baseline, is also the baseline a physics model has to beat, as forecasters judge new methods against simple benchmark methods [16]. The worked example below takes one question through these tables.</p>
+<p>Methods that work on these models, each with what usually goes wrong (our summary) and where this site covers it:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+<th>What goes wrong</th>
+<th>Reference</th>
+<th>Covered in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gradients (adjoint, automatic differentiation)</td>
+<td>One output’s sensitivity to every input, at a cost that does not grow with the number of inputs; second derivatives (the full Hessian) do not share that cost [17]</td>
+<td>Gradients of a wrong model; non-smooth responses</td>
+<td>Giles and Pierce [18]; Ghattas and Willcox [17]</td>
+<td><a href="/en/guides/checking-a-warpage-model/">warpage guide</a>, Step 2</td>
+</tr>
+<tr>
+<td>Calibration with model discrepancy</td>
+<td>Fits unknown inputs and a model-discrepancy term to measurement [19]</td>
+<td>Without the discrepancy term, the fit hides model error in the inputs; with it, the term and the inputs are confounded unless prior knowledge separates them [20]</td>
+<td>Kennedy and O’Hagan [19]; Brynjarsdóttir and O’Hagan [20]</td>
+<td><a href="/en/guides/cutting-runs-with-simulation/">cutting-runs guide</a>, Step 6</td>
+</tr>
+<tr>
+<td>Experiment design and identifiability</td>
+<td>Chooses informative experiments (Atkinson, Donev and Tobias [21], a textbook on optimum design); finds inputs no set of experiments can separate [22]</td>
+<td>Inseparable pairs reported as calibrated</td>
+<td>Atkinson et al. [21], publisher’s description only; Raue et al. [22], abstract only</td>
+<td><a href="/en/guides/cutting-runs-with-simulation/">cutting-runs guide</a>, Steps 2 and 4</td>
+</tr>
+<tr>
+<td>Multi-fidelity ranking (screening)</td>
+<td>A cheaper model ranks the options, and the expensive runs go to the promising ones (Peherstorfer et al. [7]; Ho et al. [23] and Xu et al. [24], abstracts only)</td>
+<td>Correlation assumed, not checked; only the top picks are built, so a wrong ranking is never seen</td>
+<td>Peherstorfer, Willcox and Gunzburger [7]; Ho et al. [23]; Xu et al. [24]</td>
+<td><a href="/en/guides/cutting-runs-with-simulation/">cutting-runs guide</a>, Step 7</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3-collect-the-evidence-in-order">Step 3: collect the evidence in order</h3><a class="sl-anchor-link" href="#step-3-collect-the-evidence-in-order"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 3: collect the evidence in order”</span></a></div>
+<p>Verify first: the NASA handbook calls it advantageous to verify before validating, because validating an unverified model assumes that it works as designed (NASA-HDBK-7009B [25], whose pages are still marked draft). For a field model the order is:</p>
+<ul>
+<li><strong>verification</strong>: the code against a closed form or a verified benchmark, and a mesh study of the quantity you report [26], [27];</li>
+<li><strong>the model form</strong>: whether a linear solve is enough, which supports are assumed, and a simplified model against a fuller one; the last is a model-form check, not verification of the solve;</li>
+<li><strong>validation for the use</strong>: a comparison with measurement of the real part, under a rule fixed before the comparison, with the measurement’s definition and uncertainty stated [28].</li>
+</ul>
+<p>Authorities differ on where the measurement’s uncertainty belongs. Oberkampf and Barone [3] keep any judgement of adequacy out of a validation metric, and count a result judged adequate because it lies within the experimental uncertainty band as an improper use; JCGM 106 [29] makes the measurement uncertainty an input to a stated decision rule, with the requirement and the consequences of a wrong decision; that is a rule for conformity assessment, not for validating a model. Our practice: the band comes from the decision, and the measurement’s uncertainty is reported beside the comparison.</p>
+<p>A surrogate adds its accuracy against the model it replaces. A calibrated model adds a case held out of the fit, kept separate from the calibration data [14], and a check that the fit has not hidden model error, which a fit can do (Brynjarsdóttir and O’Hagan [20]; the checks are in the cutting-runs guide, Step 6). Then report the credibility for each use: what was verified, what was validated against which measurement, and what was not validated [1]. The <a href="/en/guides/checking-a-warpage-model/">warpage guide</a> shows this order on one model, and the <a href="/en/guides/reviewing-fea-claims/">review guide</a> gives the checklist for a document someone else wrote.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-4-decide-whether-simulation-can-cut-experiments">Step 4: decide whether simulation can cut experiments</h3><a class="sl-anchor-link" href="#step-4-decide-whether-simulation-can-cut-experiments"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 4: decide whether simulation can cut experiments”</span></a></div>
+<p>A model can cut experiments by fitting unknown inputs from few measurements, or by searching designs with few runs of an expensive model. A saving means something only beside its comparators: all candidates (ours), random order under the same stopping rule [30], and the strongest simple alternative at equal cost [10]. A demonstration in which the model’s own output plays the measurement is what the inverse-problems literature calls the inverse crime [31]: a first test of the procedure, not of the model [32]. The <a href="/en/guides/cutting-runs-with-simulation/">guide on cutting experiments with simulation</a> covers the rest.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-5-know-when-to-measure-instead">Step 5: know when to measure instead</h3><a class="sl-anchor-link" href="#step-5-know-when-to-measure-instead"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 5: know when to measure instead”</span></a></div>
+<p>These rules are ours, each built on the point it cites:</p>
+<ul>
+<li><strong>An input decides the result and can be neither measured nor bounded.</strong> The model then gives a range, not an answer. Fitting the input from the same measurements does not separate it from model error [20], and some inputs cannot be separated by any number of experiments of one kind (Raue et al. [22], read through its abstract).</li>
+<li><strong>The physics that matters is not in the model.</strong> No verification shows a missing effect, and a fit can hide it in the inputs [20]; a discrepancy term does not remove it on its own. Only a measurement shows it.</li>
+<li><strong>The decision needs a tighter band than the measurement can check.</strong> A measurement result is complete only with its uncertainty [28], so a difference smaller than the measurement’s unknown scatter cannot be judged; for package warpage at elevated temperature, JEITA ED-7306 [33] asks for at least three samples per condition. Improve the measurement first.</li>
+<li><strong>The question is asked once, and a measurement costs less than building and checking a model for it.</strong></li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-6-where-to-go-next">Step 6: where to go next</h3><a class="sl-anchor-link" href="#step-6-where-to-go-next"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Step 6: where to go next”</span></a></div>
+<ul>
+<li><a href="/en/guides/reviewing-fea-claims/">Before you trust a simulation result: reviewing warpage and stress reports</a>: what was a result checked against, and which cautions apply to a document someone else wrote?</li>
+<li><a href="/en/guides/checking-a-warpage-model/">Checking a warpage simulation in advanced packaging</a>: in what order do you check one model, from the solve to the measurement?</li>
+<li><a href="/en/guides/cutting-runs-with-simulation/">Fewer warpage experiments in advanced packaging</a>: when does a calibration or a design search need fewer runs, and fewer than what?</li>
+<li><a href="/en/guides/testing-a-floor-heating-model/">Testing a house floor-heating simulation against measured data</a>: how do you fix a comparison in advance and read two verdicts?</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="worked-example">Worked example</h2><a class="sl-anchor-link" href="#worked-example"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Worked example”</span></a></div>
+<p>One question taken through Steps 1 to 3, with our public cases. All the models below ran on public papers, public data and synthetic values, and none of them is validated.</p>
+<p><strong>Step 1: the decision and the use.</strong> A fan-out wafer warps after moulding. Two decisions can rest on a model of it: will a process change lower the warpage (screening), and will the warpage stay below a limit (prediction)? They need different evidence, so the model gets two verdicts.</p>
+<p><strong>Step 2: the class.</strong> The question is about a field in a part where geometry and materials matter, so the class is a physics-based field model, a 3-D solid with the inputs that Chen et al. [34] publish, and a simplified-physics model of it, a plate, which is cheaper to run. It needs the layer properties, the process temperatures and the supports; the paper gives no supports, so each one is an assumption.</p>
+<p><strong>Step 3: the evidence, in order.</strong></p>
+<ul>
+<li>Verification: the code was checked on a strip with a closed form first; the <a href="/en/guides/checking-a-warpage-model/">warpage guide</a> gives the numbers.</li>
+<li>Model form: after moulding the linear model’s deflection is 1.15 times the wafer’s thickness, beyond the small-deflection range, so a geometrically nonlinear solve was run; it came out 20 % lower. The nonlinear plate agrees with a nonlinear 3-D solid to within 0.4 %, a model-form check whose solid cost about 22 to 64 times the linear solve.</li>
+<li>Validation for prediction: the nonlinear viscoelastic model is 1.34 and 1.37 times the measurement after moulding and after grinding, outside the 25 % rule fixed in advance. It is not fit for prediction.</li>
+<li>Screening: the model’s ratio of the warpage after grinding to that after moulding is 0.674 against 0.699 measured, a reading made after the data were seen (with the linear viscoelastic model). A screening use is not ruled out; it is not shown either.</li>
+</ul>
+<p>The floor-heating model shows the same split under a rule fixed in advance. Its prediction verdict is “not decidable under the protocol”, because at 4 of its 20 one-at-a-time settings the return temperature’s 90th percentile goes past 1.0 K. Its screening verdict is “fit”, carried mostly by the measured inputs, which a naive baseline that knows only those inputs also passes on the setpoint steps. The <a href="/en/guides/testing-a-floor-heating-model/">floor-heating guide</a> gives both in full.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-the-skill-changed">What the skill changed</h3><a class="sl-anchor-link" href="#what-the-skill-changed"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What the skill changed”</span></a></div>
+<p>The test record, dated 2026-11-29, gave three invented situations, with 8 key points each, to two AI models from one vendor, a mid-size one (model A) and a small one (model B): once without the skill, and once when told to follow its SKILL.md and read its other files as it directs. An AI assistant scored every answer against the key: 1 for a point stated with the right remedy, 0.5 for a point made in part, 0 for a point missed. The situations contain no company material. The scores with the skill are for its final version, with 19 evidence rows.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Model A without</th>
+<th>Model A with</th>
+<th>Model B without</th>
+<th>Model B with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1: ranking 40 designs with a biased FEM model and a surrogate</td>
+<td>≈ 6 / 8</td>
+<td>8 / 8</td>
+<td>≈ 5.5 / 8</td>
+<td>8 / 8</td>
+</tr>
+<tr>
+<td>S2: a budget prediction from plant data for a schedule never run</td>
+<td>≈ 7.5 / 8</td>
+<td>8 / 8</td>
+<td>≈ 7.5 / 8</td>
+<td>≈ 7.5 / 8</td>
+</tr>
+<tr>
+<td>S3: certifying against a limit with a tuned plate model</td>
+<td>≈ 7 / 8</td>
+<td>8 / 8</td>
+<td>≈ 5.5 / 8</td>
+<td>8 / 8</td>
+</tr>
+</tbody>
+</table>
+<p>What the record says the skill adds:</p>
+<ul>
+<li>The use and the model class named first, with the source of each class.</li>
+<li>The checks the answers without it skipped: a low-ranked design among the check builds, the direction and size of the changes, the tuned input’s plausibility and whether it sits at a bound, the model-form and large-deflection questions, the measurement’s definition, and the band set from the decision.</li>
+<li>One fixed six-part answer, with a verdict per use. Without the skill, model B offered to use the model to screen and rank instead when it refused to certify; with the skill, both models decline that fallback.</li>
+</ul>
+<p>Where it adds no points: S2 on model B, ≈ 7.5 / 8 without and with; there it adds only the fixed shape and the named class.</p>
+<p>The test runs also found three faults in the skill itself, each fixed and rerun:</p>
+<ol>
+<li>In the first version, with 17 rows, neither model on S3 asked whether the new design lies inside the range of the cases the model was checked on, although both had without the skill (7 / 8 each). Row E1 was added, and S3 was rerun: 8 / 8 on both models.</li>
+<li>In the first version, one answer stated our 0.3 deflection-to-thickness flag as a rule. The skill now words it as our flag.</li>
+<li>In the third version, with 19 rows, model B on S1 rewrote the claim that simulation cut the experiments from 40 builds to 3 as a saving of 37 builds against building all 40 (≈ 7 / 8). The skill’s suggested wording had a blank that invited it. The wording now says that not building a design is not a saving, and S1 was rerun: 8 / 8 on both models.</li>
+</ol>
+<p>The first version scored 8, 8 and 7 on model A, and ≈ 7.5 (S1), not run (S2) and 7 (S3) on model B.</p>
+<p>The test shows that the skill is followed and that it closes the misses we scored, except the half point on S2 with model B. It does not show that the skill’s advice is right.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="checks">Checks</h2><a class="sl-anchor-link" href="#checks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Checks”</span></a></div>
+<p>Run these on your own plan before you build a model, or on someone else’s before you accept it:</p>
+<ul>
+<li>The decision and the intended use of each result are written down before the tool is chosen.</li>
+<li>The model class is named, with what it needs first and where it breaks for this question.</li>
+<li>For a surrogate or a reduced-order model, its accuracy against the model it replaces is stated on held-out cases, with the worst case and the range, and any claimed saving counts its training runs.</li>
+<li>The evidence follows the order verification, model form, validation for the use, and each item names what it was checked against.</li>
+<li>The new case lies inside the range of the cases the model was checked or fitted on; outside it the result is called an extrapolation, since a model’s results are best when it is used within the domains where it was verified and validated [1].</li>
+<li>Where a comparison rests on assumed inputs, the report says what was varied, one at a time and together, and the spread of the result: NASA-STD-7009B [1] asks for a record of the sensitivity analyses, and varying one input at a time misses interactions [35].</li>
+<li>For each use, the report states what was verified, what was validated against which measurement, and what was not validated.</li>
+<li>Any count of saved experiments sits beside a counted comparator at equal effort, with evidence that the designs not built were not better, such as a low-ranked check build; not building a design is not a saving (ours).</li>
+<li>The reasons to measure instead were checked: a deciding input that cannot be measured or bounded, physics outside the model, a band tighter than the measurement can check.</li>
+<li>Nothing is called validated that was compared only with a closed form, another model or the model itself.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="limits">Limits</h2><a class="sl-anchor-link" href="#limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Limits”</span></a></div>
+<p>Keep these limits in mind when you rely on this guide:</p>
+<ul>
+<li>The page is a map. Each step’s detail, and its evidence, is in the other four guides.</li>
+<li>The class table maps the classes the reviews name to practical rows. The mapping, and every clause without its own citation, are ours; no review uses this list of six.</li>
+<li>Some references were read only in part: Sacks et al., Raue et al., Ho et al. and Xu et al. through their abstracts, Kennedy and O’Hagan on its summary page, and Atkinson et al. through the publisher’s description; Rasheed et al. in an earlier arXiv version, and Li et al., Zhu et al., Willard et al. and Peherstorfer et al. in their arXiv versions. Others were read in a preprint, a report version or an authors’ copy, and ASME V&amp;V 40 only through Morrison et al.; Sources gives the version read for each.</li>
+<li>The screening and prediction split, the “before screening” and “before prediction” columns, the rules for when to measure instead and the evidence order beyond “verify first” are our practice.</li>
+<li>The worked example uses public papers and data. None of the models is validated.</li>
+<li>The skill test ran once per cell and per version, and was scored by one scorer, who also wrote the key. The gain on model A is small because its answers without the skill were already close. There were three situations only, and the skill was revised against these same three situations, so the final scores are not an independent test. No model from another vendor was run. After any edit to the skill’s files, the test has to be run again.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="sources">Sources</h2><a class="sl-anchor-link" href="#sources"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sources”</span></a></div>
+<ul>
+<li>
+<p>[1] <em>Standard for Models and Simulations</em>, NASA Std. NASA-STD-7009B, Mar. 2024. [Online]. Available: <a href="https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf">https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf</a></p>
+</li>
+<li>
+<p>[2] T. M. Morrison, P. Hariharan, C. M. Funkhouser, P. Afshari, M. Goodin, and M. Horner, “Assessing computational model credibility using a risk-based framework: Application to hemolysis in centrifugal blood pumps,” <em>ASAIO Journal</em>, vol. 65, no. 4, pp. 349–360, May 2019, doi: <a href="https://doi.org/10.1097/MAT.0000000000000996">10.1097/MAT.0000000000000996</a>.<br>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6493688/">Open access</a>. ASME V&amp;V 40 is read indirectly, through this description by members of its committee.</p>
+</li>
+<li>
+<p>[3] W. L. Oberkampf and M. F. Barone, “Measures of agreement between computation and experiment: Validation metrics,” Sandia National Laboratories, Rep. SAND2005-4302, Aug. 2005, doi: <a href="https://doi.org/10.2172/876365">10.2172/876365</a>.</p>
+</li>
+<li>
+<p>[4] R. Chin, J. E. Rowe, I. Shames, C. Manzie, and D. Nešić, “Ordinal optimisation for the Gaussian copula model,” arXiv:1911.01993, 2021. [Online]. Available: <a href="https://arxiv.org/pdf/1911.01993">https://arxiv.org/pdf/1911.01993</a></p>
+</li>
+<li>
+<p>[5] A. Rasheed, O. San, and T. Kvamsdal, “Digital twin: Values, challenges and enablers from a modeling perspective,” <em>IEEE Access</em>, vol. 8, pp. 21 980–22 012, 2020, doi: <a href="https://doi.org/10.1109/ACCESS.2020.2970143">10.1109/ACCESS.2020.2970143</a>.<br>
+Read as the earlier <a href="https://arxiv.org/pdf/1910.01719">arXiv version</a>, under a shorter title.</p>
+</li>
+<li>
+<p>[6] P. Benner, S. Gugercin, and K. Willcox, “A survey of projection-based model reduction methods for parametric dynamical systems,” <em>SIAM Rev.</em>, vol. 57, no. 4, pp. 483–531, 2015, doi: <a href="https://doi.org/10.1137/130932715">10.1137/130932715</a>.<br>
+Read as the <a href="https://kiwi.oden.utexas.edu/papers/Parametric-model-reduction-survey-Benner-Gugercin-Willcox.pdf">authors’ copy</a>.</p>
+</li>
+<li>
+<p>[7] B. Peherstorfer, K. Willcox, and M. Gunzburger, “Survey of multifidelity methods in uncertainty propagation, inference, and optimization,” <em>SIAM Rev.</em>, vol. 60, no. 3, pp. 550–591, 2018, doi: <a href="https://doi.org/10.1137/16M1082469">10.1137/16M1082469</a>.<br>
+Read as the <a href="https://arxiv.org/pdf/1806.10761">arXiv version</a>.</p>
+</li>
+<li>
+<p>[8] J. Sacks, W. J. Welch, T. J. Mitchell, and H. P. Wynn, “Design and analysis of computer experiments,” <em>Statist. Sci.</em>, vol. 4, no. 4, pp. 409–423, Nov. 1989, doi: <a href="https://doi.org/10.1214/ss/1177012413">10.1214/ss/1177012413</a>.<br>
+Read through its abstract only.</p>
+</li>
+<li>
+<p>[9] Z. Li <em>et al.</em>, “Fourier neural operator for parametric partial differential equations,” in <em>International Conference on Learning Representations (ICLR)</em>, 2021. [Online]. Available: <a href="https://arxiv.org/abs/2010.08895">https://arxiv.org/abs/2010.08895</a><br>
+Read as the arXiv version.</p>
+</li>
+<li>
+<p>[10] N. McGreivy and A. Hakim, “Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations,” <em>Nat. Mach. Intell.</em>, vol. 6, no. 10, pp. 1256–1269, Oct. 2024, doi: <a href="https://doi.org/10.1038/s42256-024-00897-5">10.1038/s42256-024-00897-5</a>.<br>
+Read as the <a href="https://arxiv.org/pdf/2407.07218">arXiv version</a>.</p>
+</li>
+<li>
+<p>[11] J. Willard, X. Jia, S. Xu, M. Steinbach, and V. Kumar, “Integrating scientific knowledge with machine learning for engineering and environmental systems,” <em>ACM Comput. Surv.</em>, vol. 55, no. 4, pp. 1–37, Apr. 2023, doi: <a href="https://doi.org/10.1145/3514228">10.1145/3514228</a>.<br>
+Read as the <a href="https://arxiv.org/pdf/2003.04919">arXiv version</a>.</p>
+</li>
+<li>
+<p>[12] P. Bacher and H. Madsen, “Identifying suitable models for the heat dynamics of buildings,” <em>Energy and Buildings</em>, vol. 43, no. 7, pp. 1511–1522, Jul. 2011, doi: <a href="https://doi.org/10.1016/j.enbuild.2011.02.005">10.1016/j.enbuild.2011.02.005</a>.<br>
+Read as the <a href="https://backend.orbit.dtu.dk/ws/files/126769045/modelselection09.pdf">accepted version</a>.</p>
+</li>
+<li>
+<p>[13] T. Walter, P. N. Price, and M. D. Sohn, “Uncertainty estimation improves energy measurement and verification procedures,” <em>Applied Energy</em>, vol. 130, pp. 230–236, Oct. 2014, doi: <a href="https://doi.org/10.1016/j.apenergy.2014.05.030">10.1016/j.apenergy.2014.05.030</a>.<br>
+Read as the <a href="https://www.osti.gov/servlets/purl/1167566">Berkeley Lab report version</a>.</p>
+</li>
+<li>
+<p>[14] U.S. Food and Drug Administration, “Assessing the credibility of computational modeling and simulation in medical device submissions: Guidance for industry and Food and Drug Administration staff,” U.S. Food and Drug Administration, Nov. 2023. [Online]. Available: <a href="https://www.fda.gov/media/154985/download">https://www.fda.gov/media/154985/download</a></p>
+</li>
+<li>
+<p>[15] M. Zhu, H. Zhang, A. Jiao, G. E. Karniadakis, and L. Lu, “Reliable extrapolation of deep neural operators informed by physics or sparse observations,” <em>Computer Methods in Applied Mechanics and Engineering</em>, vol. 412, Jul. 2023, Art. no. 116064, doi: <a href="https://doi.org/10.1016/j.cma.2023.116064">10.1016/j.cma.2023.116064</a>.<br>
+Read as the <a href="https://arxiv.org/pdf/2212.06347">arXiv version</a>.</p>
+</li>
+<li>
+<p>[16] R. J. Hyndman and G. Athanasopoulos, <em>Forecasting: Principles and Practice</em>, 3rd ed. OTexts, 2021. [Online]. Available: <a href="https://otexts.com/fpp3/simple-methods.html">https://otexts.com/fpp3/simple-methods.html</a><br>
+The section on simple forecasting methods.</p>
+</li>
+<li>
+<p>[17] O. Ghattas and K. Willcox, “Learning physics-based models from data: Perspectives from inverse problems and model reduction,” <em>Acta Numerica</em>, vol. 30, pp. 445–554, May 2021, doi: <a href="https://doi.org/10.1017/S0962492921000064">10.1017/S0962492921000064</a>.</p>
+</li>
+<li>
+<p>[18] M. B. Giles and N. A. Pierce, “An introduction to the adjoint approach to design,” <em>Flow, Turbulence and Combustion</em>, vol. 65, no. 3-4, pp. 393–415, Dec. 2000, doi: <a href="https://doi.org/10.1023/A:1011430410075">10.1023/A:1011430410075</a>.</p>
+</li>
+<li>
+<p>[19] M. C. Kennedy and A. O’Hagan, “Bayesian calibration of computer models,” <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em>, vol. 63, no. 3, pp. 425–464, Sep. 2001, doi: <a href="https://doi.org/10.1111/1467-9868.00294">10.1111/1467-9868.00294</a>.<br>
+Read on its summary page.</p>
+</li>
+<li>
+<p>[20] J. Brynjarsdóttir and A. O’Hagan, “Learning about physical parameters: The importance of model discrepancy,” <em>Inverse Problems</em>, vol. 30, no. 11, Nov. 2014, Art. no. 114007, doi: <a href="https://doi.org/10.1088/0266-5611/30/11/114007">10.1088/0266-5611/30/11/114007</a>.<br>
+Read as the <a href="https://tonyohagan.co.uk/academic/pdf/simmach.pdf">authors’ preprint</a>.</p>
+</li>
+<li>
+<p>[21] A. C. Atkinson, A. N. Donev, and R. D. Tobias, <em>Optimum Experimental Designs, with SAS</em>. Oxford University Press, 2007, doi: <a href="https://doi.org/10.1093/oso/9780199296590.001.0001">10.1093/oso/9780199296590.001.0001</a>.<br>
+Only the publisher’s description and contents were read.</p>
+</li>
+<li>
+<p>[22] A. Raue <em>et al.</em>, “Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood,” <em>Bioinformatics</em>, vol. 25, no. 15, pp. 1923–1929, Aug. 2009, doi: <a href="https://doi.org/10.1093/bioinformatics/btp358">10.1093/bioinformatics/btp358</a>.<br>
+Read through its abstract only.</p>
+</li>
+<li>
+<p>[23] Y.-C. Ho, C. G. Cassandras, C.-H. Chen, and L. Dai, “Ordinal optimisation and simulation,” <em>Journal of the Operational Research Society</em>, vol. 51, no. 4, pp. 490–500, Apr. 2000, doi: <a href="https://doi.org/10.1057/palgrave.jors.2600906">10.1057/palgrave.jors.2600906</a>.<br>
+Read through its abstract only.</p>
+</li>
+<li>
+<p>[24] J. Xu, S. Zhang, E. Huang, C.-H. Chen, L. H. Lee, and N. Celik, “MO²TOS: Multi-fidelity optimization with ordinal transformation and optimal sampling,” <em>Asia Pac. J. Oper. Res.</em>, vol. 33, no. 3, Jun. 2016, Art. no. 1650017, doi: <a href="https://doi.org/10.1142/S0217595916500172">10.1142/S0217595916500172</a>.<br>
+Read through its abstract only.</p>
+</li>
+<li>
+<p>[25] <em>NASA Handbook for Models and Simulations: An Implementation Guide for NASA-STD-7009B</em>, NASA Handbook NASA-HDBK-7009B, Feb. 2026. [Online]. Available: <a href="https://standards.nasa.gov/system/files/tmp/NASA-HDBK-7009B_Final%2002-03-2026.pdf">https://standards.nasa.gov/system/files/tmp/NASA-HDBK-7009B_Final%2002-03-2026.pdf</a><br>
+Approved 2026-02-03; its pages are still marked draft.</p>
+</li>
+<li>
+<p>[26] W. L. Oberkampf, T. G. Trucano, and C. Hirsch, “Verification, validation, and predictive capability in computational engineering and physics,” Sandia National Laboratories, Rep. SAND2003-3769, Feb. 2003, doi: <a href="https://doi.org/10.2172/918370">10.2172/918370</a>.</p>
+</li>
+<li>
+<p>[27] I. B. Celik, U. Ghia, P. J. Roache, C. J. Freitas, H. Coleman, and P. E. Raad, “Procedure for estimation and reporting of uncertainty due to discretization in CFD applications,” <em>J. Fluids Eng.</em>, vol. 130, no. 7, Jul. 2008, Art. no. 078001, doi: <a href="https://doi.org/10.1115/1.2960953">10.1115/1.2960953</a>.</p>
+</li>
+<li>
+<p>[28] <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em>, JCGM Std. JCGM 100:2008, Sep. 2008, doi: <a href="https://doi.org/10.59161/JCGM100-2008E">10.59161/JCGM100-2008E</a>.</p>
+</li>
+<li>
+<p>[29] <em>Evaluation of measurement data – The role of measurement uncertainty in conformity assessment</em>, JCGM Std. JCGM 106:2012, Nov. 2012, doi: <a href="https://doi.org/10.59161/JCGM106-2012">10.59161/JCGM106-2012</a>.<br>
+Read as the <a href="https://www.oiml.org/en/files/pdf_g/g001-106-e12.pdf">OIML G 1-106 reproduction</a>.</p>
+</li>
+<li>
+<p>[30] J. Bergstra and Y. Bengio, “Random search for hyper-parameter optimization,” <em>Journal of Machine Learning Research</em>, vol. 13, no. 10, pp. 281–305, 2012. [Online]. Available: <a href="https://jmlr.org/papers/volume13/bergstra12a/bergstra12a.pdf">https://jmlr.org/papers/volume13/bergstra12a/bergstra12a.pdf</a></p>
+</li>
+<li>
+<p>[31] A. Wirgin, “The inverse crime,” arXiv:math-ph/0401050, Jan. 2004. [Online]. Available: <a href="https://arxiv.org/abs/math-ph/0401050">https://arxiv.org/abs/math-ph/0401050</a></p>
+</li>
+<li>
+<p>[32] W. R. B. Lionheart, “EIT reconstruction algorithms: Pitfalls, challenges and recent developments,” <em>Physiol. Meas.</em>, vol. 25, no. 1, pp. 125–142, Feb. 2004, doi: <a href="https://doi.org/10.1088/0967-3334/25/1/021">10.1088/0967-3334/25/1/021</a>.<br>
+Read as the <a href="https://arxiv.org/pdf/physics/0310151">arXiv version</a>.</p>
+</li>
+<li>
+<p>[33] <em>Measurement methods of package warpage at elevated temperature and the maximum permissible warpage</em>, JEITA Std. JEITA ED-7306, Mar. 2007. [Online]. Available: <a href="https://home.jeita.or.jp/tsc/std-pdf/ED-7306_E.pdf">https://home.jeita.or.jp/tsc/std-pdf/ED-7306_E.pdf</a></p>
+</li>
+<li>
+<p>[34] C. Chen, M. Su, R. Ma, Y. Zhou, J. Li, and L. Cao, “Investigation of warpage for multi-die fan-out wafer-level packaging process,” <em>Materials</em>, vol. 15, no. 5, Mar. 2022, Art. no. 1683, doi: <a href="https://doi.org/10.3390/ma15051683">10.3390/ma15051683</a>.<br>
+CC BY 4.0. Only its measured values and stated inputs are used.</p>
+</li>
+<li>
+<p>[35] A. Saltelli <em>et al.</em>, “Why so many published sensitivity analyses are false: A systematic review of sensitivity analysis practices,” <em>Environmental Modelling &amp; Software</em>, vol. 114, pp. 29–39, Apr. 2019, doi: <a href="https://doi.org/10.1016/j.envsoft.2019.01.012">10.1016/j.envsoft.2019.01.012</a>.<br>
+Read as the <a href="https://arxiv.org/pdf/1711.11359">arXiv preprint</a>.</p>
+</li>
+<li>
+<p>[36] K. Salari and P. Knupp, “Code verification by the method of manufactured solutions,” Sandia National Laboratories, Rep. SAND2000-1444, Jun. 2000, doi: <a href="https://doi.org/10.2172/759450">10.2172/759450</a>.<br>
+Cited in the skill files only. <!-- background --></p>
+</li>
+<li>
+<p>[37] S. Timoshenko and S. Woinowsky-Krieger, <em>Theory of Plates and Shells</em>, 2nd ed. New York: McGraw-Hill, 1959.<br>
+Cited in the skill files only. <!-- background --></p>
+</li>
+<li>
+<p>[38] A. Marinescu, Ș. Sorohan, and T. Cicone, “Accuracy of the analytical and finite element models for circular bending plates,” <em>U.P.B. Sci. Bull., Series D</em>, vol. 84, no. 1, 2022. [Online]. Available: <a href="https://www.scientificbulletin.upb.ro/static/pdfs/rezc1c_656515.pdf">https://www.scientificbulletin.upb.ro/static/pdfs/rezc1c_656515.pdf</a><br>
+The published limits of Szilard and of Striz, Jang and Bert are read indirectly, through this paper. Cited in the skill files only. <!-- background --></p>
+</li>
+<li>
+<p>The AI file for this guide, <code dir="auto">choosing-a-simulation-approach</code>: SKILL.md, classes.md, cases.md and cautions.md, offered on this page. <!-- not a reference --></p>
+</li>
+<li>
+<p>The approach table this page builds on is our own reference table of model classes and methods, with the references above. <!-- not a reference --></p>
+</li>
+<li>
+<p>The worked example also uses the IEA EBC Annex 71 Twin House data, as the floor-heating guide cites them. The numbers come from the campaign reports behind the warpage, cutting-runs and floor-heating guides. The campaigns were run with an AI assistant on public papers, public data and synthetic values. No company data was used. <!-- not a reference --></p>
+</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="code">Code</h2><a class="sl-anchor-link" href="#code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Code”</span></a></div>
+<p>The model code and the campaign reports this guide draws on are public: <a href="https://github.com/ie-on-ai/warp-fem-public">https://github.com/ie-on-ai/warp-fem-public</a></p>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/en/guides/checking-a-warpage-model/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Checking a warpage simulation in advanced packaging: fan-out wafer and panel models, before they meet measurement</span></span></a><a href="/en/guides/cutting-runs-with-simulation/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Fewer warpage experiments in advanced packaging: what simulation can save, and what to doubt</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
