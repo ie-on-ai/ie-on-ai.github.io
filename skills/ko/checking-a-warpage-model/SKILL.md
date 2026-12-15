@@ -4,7 +4,7 @@ description: "Use when running, receiving, reviewing or reporting a warpage, cur
 license: CC-BY-4.0
 ---
 
-# 첨단 패키징의 warpage 시뮬레이션 점검: 팬아웃 웨이퍼·패널 모델을 측정과 비교하기 전에
+# NVIDIA Warp를 활용한 warpage 시뮬레이션 예제: 팬아웃 웨이퍼·패널 모델을 측정과 비교하기 전에
 
 ## 확인할 질문
 
