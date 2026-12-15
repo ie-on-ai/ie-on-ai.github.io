@@ -1,6 +1,6 @@
 ---
 name: choosing-a-simulation-approach
-description: Use when someone plans, proposes, reviews or reports the use of a simulation or model for an engineering decision; when the choice is between FEM or another field model, a simplified or reduced model, a surrogate, emulator or neural operator, a hybrid or grey-box model, or a data-driven or machine-learning model; when a model is used to rank designs and pick what to build or test, or to predict a value against a limit, a specification or a budget; when someone claims that simulation cut experiments or builds; or when someone asks whether to simulate or to measure.
+description: Use when someone plans, proposes, reviews or reports the use of a simulation or model for an engineering decision; when the choice is between finite element method (FEM) or another field model, a simplified or reduced model, a surrogate, emulator or neural operator, a hybrid or grey-box model, or a data-driven or machine-learning model; when a model is used to rank designs and pick what to build or test, or to predict a value against a limit, a specification or a budget; when someone claims that simulation cut experiments or builds; or when someone asks whether to simulate or to measure.
 ---
 
 # Choosing a simulation approach
