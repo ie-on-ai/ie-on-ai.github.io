@@ -2,6 +2,38 @@
 
 > Questions and guides for production, simulation and equipment problems, each as a web page and an AI file (SKILL.md).
 
+## Area skills
+
+- https://ie-on-ai.github.io/en/skills/
+- https://ie-on-ai.github.io/ko/skills/
+
+### ie-on-ai-production
+
+- https://ie-on-ai.github.io/en/production/
+- https://ie-on-ai.github.io/ko/production/
+- https://ie-on-ai.github.io/skills/en/ie-on-ai-production/SKILL.md
+- https://ie-on-ai.github.io/skills/en/ie-on-ai-production.zip
+- https://ie-on-ai.github.io/skills/ko/ie-on-ai-production/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/ie-on-ai-production.zip
+
+### ie-on-ai-simulation
+
+- https://ie-on-ai.github.io/en/simulation/
+- https://ie-on-ai.github.io/ko/simulation/
+- https://ie-on-ai.github.io/skills/en/ie-on-ai-simulation/SKILL.md
+- https://ie-on-ai.github.io/skills/en/ie-on-ai-simulation.zip
+- https://ie-on-ai.github.io/skills/ko/ie-on-ai-simulation/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/ie-on-ai-simulation.zip
+
+### ie-on-ai-equipment
+
+- https://ie-on-ai.github.io/en/equipment/
+- https://ie-on-ai.github.io/ko/equipment/
+- https://ie-on-ai.github.io/skills/en/ie-on-ai-equipment/SKILL.md
+- https://ie-on-ai.github.io/skills/en/ie-on-ai-equipment.zip
+- https://ie-on-ai.github.io/skills/ko/ie-on-ai-equipment/SKILL.md
+- https://ie-on-ai.github.io/skills/ko/ie-on-ai-equipment.zip
+
 ## Guides
 
 ### Checking a warpage simulation in advanced packaging: fan-out wafer and panel models, before they meet measurement
